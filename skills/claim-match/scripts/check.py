@@ -2,8 +2,13 @@
 """Audit fictional product claims without reading image pixels."""
 
 import json
+import re
 import sys
 from pathlib import Path
+
+
+_DIGITS = re.compile(r"\d+")
+_CAPACITY = re.compile(r"([1-9][0-9]{0,8})(?:[ \t]+(ml|mL)|[ \t]*(毫升))")
 
 
 def fail(message="invalid claim input"):
@@ -153,12 +158,66 @@ def check(data):
     return {"decision": decision, "claims": results}
 
 
+def _wording(claim, structured):
+    """Compare one literal with one supported field. Never certify a title."""
+    if claim["field"] != "capacity_ml":
+        return "not_checked", None, "outside the capacity_ml check"
+    if structured["status"] != "supported":
+        return "manual_review", None, "structured claim is not supported"
+    if not re.fullmatch(r"[1-9][0-9]{0,8}", claim["value"]):
+        return "manual_review", None, "expected a positive integer of at most nine digits"
+
+    title = claim["text"]
+    number = _DIGITS.search(title)
+    if not number or _DIGITS.search(title, number.end()):
+        return "manual_review", None, "expected one number"
+    prefix = title[:number.start()]
+    if re.search(r"[A-Za-z_]$|[+\-−–—﹣－＋./／~～]\s*$", prefix):
+        return "manual_review", None, "check the sign or number boundary"
+    literal = _CAPACITY.match(title, number.start())
+    if not literal:
+        return "manual_review", None, "expected an integer with ml, mL or 毫升"
+    tail = title[literal.end():]
+    if re.match(r"[A-Za-z_]|[/／%‰⁄×*·^]|[-−–—]", tail) or re.match(
+        r"\s*(?:[/／⁄%‰×*·^]|per\b|每)", tail, re.I
+    ):
+        return "manual_review", None, "check for a compound unit"
+    value, en, zh = literal.groups()
+    if value != claim["value"]:
+        return "manual_review", None, "number differs from capacity_ml"
+    return "surface_match", {"value": int(value), "unit": en or zh}, "capacity literal matches"
+
+
+def review_copy(data):
+    """Add a separate reading of the copy without changing the field decision."""
+    result = check(data)
+    rows = []
+    for claim, structured in zip(data["claims"], result["claims"]):
+        status, observed, reason = _wording(claim, structured)
+        rows.append({
+            "id": claim["id"],
+            "field": claim["field"],
+            "status": status,
+            "observed": observed,
+            "reason": reason,
+        })
+    result["wording_review"] = rows
+    return result
+
+
 def main(argv=None):
-    if len(sys.argv) != 2:
-        print("usage: check.py INPUT.json", file=sys.stderr)
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) == 2 and args[0] == "--review-copy":
+        path = args[1]
+        reviewer = review_copy
+    elif len(args) == 1:
+        path = args[0]
+        reviewer = check
+    else:
+        print("usage: check.py [--review-copy] INPUT.json", file=sys.stderr)
         return 2
     try:
-        result = check(load(sys.argv[1]))
+        result = reviewer(load(path))
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         return 0
     except (OSError, ValueError, TypeError, json.JSONDecodeError, RecursionError):

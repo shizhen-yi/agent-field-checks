@@ -2,10 +2,14 @@
 name: restore-drill
 description: Check whether a restored workspace is complete, repairable, and runnable from a declared manifest
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Restore Drill
+
+Run the examples from this Skill directory, the folder containing `SKILL.md`. For a project install, use `cd .agents/skills/restore-drill` from the project root. Resolve your own input paths before changing directories.
+
+运行示例前，先进入本文件所在目录。使用自己的输入文件时，请先记下它的绝对路径。
 
 Use this Skill after a project or workstation is restored from a manifest. The checker reads declared files and hashes, dependency paths, and version declarations. It never executes the restored project. A green manifest can still be unusable when an entrypoint dependency is absent.
 

@@ -33,6 +33,14 @@ python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examp
 
 **同样是 450 毫升，哪一款真的带盖？** 敞口款可以保留容量卖点，带盖这句要删。画面里出现吸管和盒内附送吸管需要不同的人工标注。请先提取原子卖点，脚本按款型逐项比对，不读像素，也不判断译文。
 
+**[450 升还是 450 毫升？](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match&mode=ready#capacity)** 编辑给每份标题填的容量字段都是 `450`。即便标题里写成了升，字段检查仍然会返回 `ready`。加上下面的参数，把标题里的容量和字段再对照一次。
+
+```sh
+python3 skills/claim-match/scripts/check.py --review-copy skills/claim-match/examples/capacity.json
+```
+
+查看 `wording_review`。中英文各三条，前两条写错了单位或多了负号，都提示 `manual_review`。第三条是 `surface_match`，表示容量字面一致，标题其余部分仍需人工确认。
+
 [这版标题能上架吗？](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/zh.html) 三款水瓶，分别核对材质、部件和装箱单。选完标题可以下载拆好的字段，在本地重跑。
 
 **[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)

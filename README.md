@@ -33,6 +33,14 @@ From the repository root, run `python3 skills/restore-drill/scripts/check.py --e
 
 **Two cups hold 450 ml. Only one ships with a lid.** Keep the capacity line and reject the lid claim for the open cup. A visible accessory and an item packed in the box need different annotations. A reviewer extracts the claims and labels images. The checker compares those fields without reading pixels or translating copy.
 
+**[450 L or 450 mL?](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=claim-match&mode=ready#capacity)** An editor entered `450` in the capacity field of every draft. The field check returns `ready` even when the title says litres. Compare the text with the field using the optional wording check.
+
+```sh
+python3 skills/claim-match/scripts/check.py --review-copy skills/claim-match/examples/capacity.json
+```
+
+Look under `wording_review`. For each language, the wrong unit and the minus sign need `manual_review`. Only the third title gets `surface_match`. That checks the capacity literal. Review the rest of the wording yourself.
+
 [Would you publish this rewrite?](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) Pick the stronger title for each of three bottles, then download the prepared inputs to reproduce the field checks.
 
 **[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)

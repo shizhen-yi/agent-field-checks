@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "sku": "TRAVEL",
+      "attributes": {
+        "capacity_ml": "450"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "en1",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "Travel cup, 450 L",
+      "lang": "en"
+    },
+    {
+      "id": "en2",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "Travel cup, −450 ml",
+      "lang": "en"
+    },
+    {
+      "id": "en3",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "Travel cup, 450 mL",
+      "lang": "en"
+    },
+    {
+      "id": "zh1",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "随行杯，容量450 升",
+      "lang": "zh"
+    },
+    {
+      "id": "zh2",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "随行杯，容量−450毫升",
+      "lang": "zh"
+    },
+    {
+      "id": "zh3",
+      "sku": "TRAVEL",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "随行杯，容量450毫升",
+      "lang": "zh"
+    }
+  ],
+  "images": []
+}

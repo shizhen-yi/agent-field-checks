@@ -2,10 +2,14 @@
 name: idea-gate
 description: Evaluate a small idea against precommitted behavior, deduplicated people, cost and uncertainty gates.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Idea Gate
+
+Run the examples from this Skill directory, the folder containing `SKILL.md`. For a project install, use `cd .agents/skills/idea-gate` from the project root. Resolve your own input paths before changing directories.
+
+运行示例前，先进入本文件所在目录。使用自己的输入文件时，请先记下它的绝对路径。
 
 Use this Skill before polishing a concept into a product. Write the thresholds first, then collect observations with a stable person identifier. The purpose is to decide whether a small pilot has enough behavioral evidence, not to make a persuasive scorecard.
 
