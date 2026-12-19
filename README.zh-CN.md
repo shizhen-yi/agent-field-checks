@@ -24,6 +24,10 @@ python3 scripts/check.py examples/ready.json
 
 **同样是 450 毫升，哪一款真的带盖？** 敞口款可以保留容量卖点，带盖这句要删。画面里出现吸管和盒内附送吸管需要不同的人工标注。请先提取原子卖点，脚本按款型逐项比对，不读像素，也不判断译文。
 
+**[换镜与署名](skills/cut-credits/SKILL.md)** · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
+
+**桥面镜头换了，配乐署名也该删吗？** 水面特写还在用同一首曲子。对照两版采用记录，旧画面署名撤下，音乐署名保留。新来源待核时先交给编辑，脚本不裁定授权。
+
 ## 单独使用一个 Skill
 
 下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。

@@ -140,5 +140,184 @@
         }
       ]
     }
+  },
+  "cut-credits": {
+    "demo": {
+      "decision": "review_required",
+      "selected": [
+        {
+          "shot": "s01",
+          "version": "s01_b",
+          "file": "s01-b.mp4",
+          "assets": [
+            "bridge_new"
+          ]
+        },
+        {
+          "shot": "s02",
+          "version": "s02_a",
+          "file": "s02-a.mp4",
+          "assets": [
+            "music_a"
+          ]
+        }
+      ],
+      "changed_shots": [
+        {
+          "shot": "s01",
+          "from": "s01_a",
+          "to": "s01_b"
+        }
+      ],
+      "active_assets": [
+        "bridge_new",
+        "music_a"
+      ],
+      "unreviewed_assets": [
+        "bridge_new"
+      ],
+      "credits": [
+        {
+          "source": "source pending",
+          "credit": "credit pending",
+          "assets": [
+            "bridge_new"
+          ]
+        },
+        {
+          "source": "studio score",
+          "credit": "River Score / L. Chen",
+          "assets": [
+            "music_a"
+          ]
+        }
+      ],
+      "credit_delta": {
+        "added": [
+          {
+            "source": "source pending",
+            "credit": "credit pending"
+          }
+        ],
+        "removed": [
+          {
+            "source": "synthetic frame",
+            "credit": "Synthetic frame"
+          }
+        ],
+        "retained": [
+          {
+            "source": "studio score",
+            "credit": "River Score / L. Chen"
+          }
+        ]
+      }
+    },
+    "ready": {
+      "decision": "ready",
+      "selected": [
+        {
+          "shot": "s",
+          "version": "v",
+          "file": "opening-v2.mp4",
+          "assets": [
+            "a"
+          ]
+        }
+      ],
+      "changed_shots": [],
+      "active_assets": [
+        "a"
+      ],
+      "unreviewed_assets": [],
+      "credits": [
+        {
+          "source": "self-made",
+          "credit": "No external credit",
+          "assets": [
+            "a"
+          ]
+        }
+      ],
+      "credit_delta": {
+        "added": [],
+        "removed": [],
+        "retained": [
+          {
+            "source": "self-made",
+            "credit": "No external credit"
+          }
+        ]
+      }
+    },
+    "other": {
+      "decision": "changes_detected",
+      "selected": [
+        {
+          "shot": "s01",
+          "version": "s01_b",
+          "file": "s01-b.mp4",
+          "assets": [
+            "bridge_new"
+          ]
+        },
+        {
+          "shot": "s02",
+          "version": "s02_a",
+          "file": "s02-a.mp4",
+          "assets": [
+            "music_a"
+          ]
+        }
+      ],
+      "changed_shots": [
+        {
+          "shot": "s01",
+          "from": "s01_a",
+          "to": "s01_b"
+        }
+      ],
+      "active_assets": [
+        "bridge_new",
+        "music_a"
+      ],
+      "unreviewed_assets": [],
+      "credits": [
+        {
+          "source": "studio score",
+          "credit": "River Score / L. Chen",
+          "assets": [
+            "music_a"
+          ]
+        },
+        {
+          "source": "studio stills",
+          "credit": "Bridge study / Studio Echo",
+          "assets": [
+            "bridge_new"
+          ]
+        }
+      ],
+      "credit_delta": {
+        "added": [
+          {
+            "source": "studio stills",
+            "credit": "Bridge study / Studio Echo"
+          }
+        ],
+        "removed": [
+          {
+            "source": "synthetic frame",
+            "credit": "Synthetic frame"
+          }
+        ],
+        "retained": [
+          {
+            "source": "studio score",
+            "credit": "River Score / L. Chen"
+          }
+        ]
+      }
+    }
   }
 }

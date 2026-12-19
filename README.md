@@ -24,6 +24,10 @@ Two recorded files match byte for byte. The exporter also needs a cover that was
 
 **Two cups hold 450 ml. Only one ships with a lid.** Keep the capacity line and reject the lid claim for the open cup. A visible accessory and an item packed in the box need different annotations. A reviewer extracts the claims and labels images. The checker compares those fields without reading pixels or translating copy.
 
+**[Cut Credits](skills/cut-credits/SKILL.md)** · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
+
+**Replace the bridge shot. Does the score still need a credit?** The close-up still uses the score. Compare selected versions, then keep the shared line and retire the old still. An unreviewed source takes priority over a clean diff. The handoff tracks evidence for an editor and makes no rights determination.
+
 ## Run one Skill
 
 Download one ZIP. Check its SHA-256 against [the list](packages/SHA256SUMS.txt), then extract it into an empty folder named after the Skill. Keep `SKILL.md` directly inside that folder. Read the instructions or point a compatible host at the folder. Host discovery varies.

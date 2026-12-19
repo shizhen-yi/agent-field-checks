@@ -1,0 +1,72 @@
+{
+  "assets": [
+    {
+      "id": "music_a",
+      "label": "River music",
+      "source": "studio score",
+      "credit": "River Score / L. Chen",
+      "reviewed": true
+    },
+    {
+      "id": "bridge_old",
+      "label": "Old bridge",
+      "source": "synthetic frame",
+      "credit": "Synthetic frame",
+      "reviewed": true
+    },
+    {
+      "id": "bridge_new",
+      "label": "New bridge",
+      "source": "studio stills",
+      "credit": "Bridge study / Studio Echo",
+      "reviewed": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "title": "Bridge arrival",
+      "versions": [
+        {
+          "id": "s01_a",
+          "file": "s01-a.mp4",
+          "assets": [
+            "bridge_old",
+            "music_a"
+          ],
+          "revision": 1
+        },
+        {
+          "id": "s01_b",
+          "file": "s01-b.mp4",
+          "assets": [
+            "bridge_new"
+          ],
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Water closeup",
+      "versions": [
+        {
+          "id": "s02_a",
+          "file": "s02-a.mp4",
+          "assets": [
+            "music_a"
+          ],
+          "revision": 1
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "s01": "s01_b",
+    "s02": "s02_a"
+  },
+  "baseline": {
+    "s01": "s01_a",
+    "s02": "s02_a"
+  }
+}

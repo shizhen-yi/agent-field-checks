@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut Credits"
+  short_description: "Trace adopted shots and credit changes"
+  default_prompt: "Use $cut-credits to check a shot replacement and rebuild its selected credits."

@@ -1,0 +1,33 @@
+{
+  "assets": [
+    {
+      "id": "a",
+      "label": "Self-made frame",
+      "source": "self-made",
+      "credit": "No external credit",
+      "reviewed": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "s",
+      "title": "Opening",
+      "versions": [
+        {
+          "id": "v",
+          "file": "opening-v2.mp4",
+          "assets": [
+            "a"
+          ],
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "s": "v"
+  },
+  "baseline": {
+    "s": "v"
+  }
+}
