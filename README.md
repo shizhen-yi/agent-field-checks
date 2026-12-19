@@ -1,38 +1,34 @@
 # Agent Field Checks
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Try 15 examples](https://shizhen-yi.github.io/shizhen-yi/field-checks/) · [Test notes](docs/verification.md)
 
-**All listed files match. Why can’t the restored project export?**
+Five independent Agent Skills for checking the evidence behind a decision. Each includes a local Python checker, three fictional cases and the expected results. Python 3.9+ and the standard library are enough.
 
-The inventory covers two files. The export needs three. Run the first check to find the missing cover, then change the input to see when the project clears review.
+From the repository root, run all 15 cases and compare the decisions side by side.
 
 ```sh
-cd skills/restore-drill
-python3 scripts/check.py examples/demo.json
-python3 scripts/check.py examples/ready.json
+python3 tools/compare.py
 ```
-
-Look for `repair` with 2/2 files restored, then `ready` with 3/3. Both commands run offline with Python 3.9+ and the standard library.
 
 ## Pick one check
 
-**[Restore Drill](skills/restore-drill/SKILL.md)** · [Input](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
+**[Restore Drill](skills/restore-drill/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=restore-drill) · [Input](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
 
-Two recorded files match byte for byte. The exporter also needs a cover that was never listed. Compare the missing asset with a complete workspace and a conflicting version history. The checker reads files and declarations without executing the recovered project.
+**All listed files match. Why can’t the restored project export?** Two recorded files match byte for byte. The exporter also needs a cover that was never listed. Compare the missing asset with a complete workspace and a conflicting version history. The checker reads files and declarations without executing the recovered project.
 
-**[Claim Match](skills/claim-match/SKILL.md)** · [Input](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
+**[Claim Match](skills/claim-match/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=claim-match) · [Input](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
 **Two cups hold 450 ml. Only one ships with a lid.** Keep the capacity line and reject the lid claim for the open cup. A visible accessory and an item packed in the box need different annotations. A reviewer extracts the claims and labels images. The checker compares those fields without reading pixels or translating copy.
 
-**[Cut Credits](skills/cut-credits/SKILL.md)** · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
+**[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
 **Replace the bridge shot. Does the score still need a credit?** The close-up still uses the score. Compare selected versions, then keep the shared line and retire the old still. An unreviewed source takes priority over a clean diff. The handoff tracks evidence for an editor and makes no rights determination.
 
-**[Idea Gate](skills/idea-gate/SKILL.md)** · [Input](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
+**[Idea Gate](skills/idea-gate/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=idea-gate) · [Input](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 
 **Everyone liked the idea. Who came back to use it?** Set the sample floor, usage target, cost ceiling and uncertainty limit before the trial. A later observation can replace an earlier one. Inspect the denominator before deciding whether a small pilot is justified.
 
-**[Signal Panel](skills/signal-panel/SKILL.md)** · [Input](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
+**[Signal Panel](skills/signal-panel/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=signal-panel) · [Input](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
 
 **The connection came back. Is the old press still valid?** Replay a six-slot display through lost touch input and connection changes. Follow the sequence before accepting a new confirmation. This is an independent software simulation. No board, firmware, radio or actual agent action is involved.
 

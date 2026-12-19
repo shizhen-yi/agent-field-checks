@@ -1,38 +1,34 @@
 # Agent Field Checks
 
-[English](README.md)
+[English](README.md) · [切换 15 个示例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh) · [验收方法](docs/verification.md)
 
-**清单里的文件全对，恢复后为什么还是导不出？**
+五个可以单独使用的 Agent Skill。每个都带一个离线 Python 检查器、三份虚构样例和可核对的结果。只需 Python 3.9 及以上版本的标准库。
 
-清单只列了两份文件，导出却需要三份。先运行第一条命令找出漏掉的封面，再换个输入，看什么时候才能放行。
+下载仓库后，在根目录运行这条命令，对照五种场景下的 15 个结论。
 
 ```sh
-cd skills/restore-drill
-python3 scripts/check.py examples/demo.json
-python3 scripts/check.py examples/ready.json
+python3 tools/compare.py
 ```
-
-第一次会看到 2/2 恢复、结论 `repair`。第二次是 3/3、结论 `ready`。只需 Python 3.9 及以上版本和标准库，可以离线执行。
 
 ## 挑一个场景试试
 
-**[恢复演练](skills/restore-drill/SKILL.md)** · [输入格式](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
+**[恢复演练](skills/restore-drill/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=restore-drill) · [输入格式](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
 
-清单里两份文件逐字节一致，导出依赖的封面却没进清单。换到完整工作区，再对比存在版本冲突的工作区。工具只核对文件和声明的依赖，不执行恢复出来的项目。
+**清单里的文件全对，恢复后为什么还是导不出？** 两份文件字节一致，导出依赖的封面却没进清单。换到完整工作区，再对比存在版本冲突的工作区。工具只核对文件和声明的依赖，不执行恢复出来的项目。
 
-**[商品卖点核对](skills/claim-match/SKILL.md)** · [输入格式](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
+**[商品卖点核对](skills/claim-match/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match) · [输入格式](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
 **同样是 450 毫升，哪一款真的带盖？** 敞口款可以保留容量卖点，带盖这句要删。画面里出现吸管和盒内附送吸管需要不同的人工标注。请先提取原子卖点，脚本按款型逐项比对，不读像素，也不判断译文。
 
-**[换镜与署名](skills/cut-credits/SKILL.md)** · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
+**[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
 **桥面镜头换了，配乐署名也该删吗？** 水面特写还在用同一首曲子。对照两版采用记录，旧画面署名撤下，音乐署名保留。新来源待核时先交给编辑，脚本不裁定授权。
 
-**[创意去留](skills/idea-gate/SKILL.md)** · [输入格式](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
+**[创意去留](skills/idea-gate/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate) · [输入格式](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 
 **人人都说喜欢，后来有几个人真的用了？** 试验前先写下样本下限、使用率、费用上限和可容忍的未决比例。同一个人的新记录可以替换旧记录。先核对分母，再判断要不要继续小范围试点。
 
-**[端侧状态回放](skills/signal-panel/SKILL.md)** · [输入格式](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
+**[端侧状态回放](skills/signal-panel/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=signal-panel) · [输入格式](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
 
 **连接恢复了，断线前按下的确认还有效吗？** 逐步回放六个状态位，观察触摸读取失败和连接变化如何影响确认。这里是独立的软件模拟，未连接开发板、固件或无线电，也不会指挥真实的 Agent。
 
