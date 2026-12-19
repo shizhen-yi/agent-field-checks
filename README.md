@@ -28,6 +28,10 @@ Two recorded files match byte for byte. The exporter also needs a cover that was
 
 **Replace the bridge shot. Does the score still need a credit?** The close-up still uses the score. Compare selected versions, then keep the shared line and retire the old still. An unreviewed source takes priority over a clean diff. The handoff tracks evidence for an editor and makes no rights determination.
 
+**[Idea Gate](skills/idea-gate/SKILL.md)** · [Input](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
+
+**Everyone liked the idea. Who came back to use it?** Set the sample floor, usage target, cost ceiling and uncertainty limit before the trial. A later observation can replace an earlier one. Inspect the denominator before deciding whether a small pilot is justified.
+
 ## Run one Skill
 
 Download one ZIP. Check its SHA-256 against [the list](packages/SHA256SUMS.txt), then extract it into an empty folder named after the Skill. Keep `SKILL.md` directly inside that folder. Read the instructions or point a compatible host at the folder. Host discovery varies.

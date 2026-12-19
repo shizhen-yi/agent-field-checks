@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idea Gate"
+  short_description: "Decide whether a small idea pilot has evidence to continue"
+  default_prompt: "Use $idea-gate to calculate a precommitted pilot gate from deduplicated behavior evidence."

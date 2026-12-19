@@ -28,6 +28,10 @@ python3 scripts/check.py examples/ready.json
 
 **桥面镜头换了，配乐署名也该删吗？** 水面特写还在用同一首曲子。对照两版采用记录，旧画面署名撤下，音乐署名保留。新来源待核时先交给编辑，脚本不裁定授权。
 
+**[创意去留](skills/idea-gate/SKILL.md)** · [输入格式](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
+
+**人人都说喜欢，后来有几个人真的用了？** 试验前先写下样本下限、使用率、费用上限和可容忍的未决比例。同一个人的新记录可以替换旧记录。先核对分母，再判断要不要继续小范围试点。
+
 ## 单独使用一个 Skill
 
 下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。

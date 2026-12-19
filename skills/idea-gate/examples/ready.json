@@ -1,0 +1,51 @@
+{
+  "idea": "schedule summary studio",
+  "gate": {
+    "min_samples": 3,
+    "min_success_rate": 0.6,
+    "max_cost": 30,
+    "max_unclear": 0.25
+  },
+  "observations": [
+    {
+      "id": 1,
+      "person": "p1",
+      "interest": "high",
+      "behavior": "used",
+      "cost": 4,
+      "evidence": [
+        "returned twice"
+      ]
+    },
+    {
+      "id": 2,
+      "person": "p2",
+      "interest": "low",
+      "behavior": "used",
+      "cost": 3,
+      "evidence": [
+        "used export"
+      ]
+    },
+    {
+      "id": 3,
+      "person": "p3",
+      "interest": "high",
+      "behavior": "used",
+      "cost": 5,
+      "evidence": [
+        "paid trial"
+      ]
+    },
+    {
+      "id": 4,
+      "person": "p4",
+      "interest": "unclear",
+      "behavior": "unclear",
+      "cost": 2,
+      "evidence": [
+        "no response"
+      ]
+    }
+  ]
+}

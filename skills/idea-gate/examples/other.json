@@ -1,0 +1,41 @@
+{
+  "idea": "schedule summary studio",
+  "gate": {
+    "min_samples": 4,
+    "min_success_rate": 0.6,
+    "max_cost": 30,
+    "max_unclear": 0.25
+  },
+  "observations": [
+    {
+      "id": 1,
+      "person": "p1",
+      "interest": "high",
+      "behavior": "used",
+      "cost": 4,
+      "evidence": [
+        "clicked"
+      ]
+    },
+    {
+      "id": 2,
+      "person": "p2",
+      "interest": "high",
+      "behavior": "unclear",
+      "cost": 3,
+      "evidence": [
+        "asked later"
+      ]
+    },
+    {
+      "id": 3,
+      "person": "p3",
+      "interest": "unclear",
+      "behavior": "unclear",
+      "cost": 3,
+      "evidence": [
+        "no reply"
+      ]
+    }
+  ]
+}
