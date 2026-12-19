@@ -27,9 +27,13 @@ Look for `stop` in the `decision` field. Change `demo.json` to `ready.json` to s
 
 **All listed files match. Why can’t the restored project export?** Two recorded files match byte for byte. The exporter also needs a cover that was never listed. Compare the missing asset with a complete workspace and a conflicting version history. The checker reads files and declarations without executing the recovered project.
 
+From the repository root, run `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` to find the missing dependency. On malformed inputs, the [diagnostic](skills/restore-drill/format.md#find-the-first-broken-field) points to a field such as `manifest.files[0].size`.
+
 **[Claim Match](skills/claim-match/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=claim-match) · [Input](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
 **Two cups hold 450 ml. Only one ships with a lid.** Keep the capacity line and reject the lid claim for the open cup. A visible accessory and an item packed in the box need different annotations. A reviewer extracts the claims and labels images. The checker compares those fields without reading pixels or translating copy.
+
+[Would you publish this rewrite?](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) Pick the stronger title for each of three bottles, then download the prepared inputs to reproduce the field checks.
 
 **[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
@@ -45,7 +49,7 @@ Look for `stop` in the `decision` field. Change `demo.json` to `ready.json` to s
 
 ## Run one Skill
 
-[Versioned downloads and checksums](https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.0.1) · [Draft a field note locally](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=en)
+[Versioned downloads and checksums](https://github.com/shizhen-yi/agent-field-checks/releases/latest) · [Draft a field note locally](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=en)
 
 Download one ZIP. Check its SHA-256 against [the list](packages/SHA256SUMS.txt), then extract it into an empty folder named after the Skill. Keep `SKILL.md` directly inside that folder. Read the instructions or point a compatible host at the folder. Host discovery varies.
 

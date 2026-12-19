@@ -24,3 +24,25 @@ Provide at least one entrypoint. Use portable relative paths with forward slashe
 A relative path such as `项目/导出 2.json` works in the manifest and entrypoint declarations. Use the same spelling in both places. Preserve the file's original Unicode normalization. Host filesystem limits still apply.
 
 清单与入口声明可以写 `项目/导出 2.json`，两处拼写需一致。保留原文件名的 Unicode 形式。路径长度仍受所在文件系统限制。
+
+## Find the first broken field
+
+From the unpacked directory, run `python3 scripts/check.py --explain examples/demo.json`. This valid example returns `repair` and points to a missing dependency and entrypoint requirement. The program reads files locally and never applies the suggested changes.
+
+On malformed input, the command exits with code 2. Standard output stays empty. With `--explain`, standard error contains a JSON object such as the following, for a negative byte count in the first inventory row.
+
+```json
+{"error":"invalid_input","field":"manifest.files[0].size","problem":"is not a valid byte count","fix":"use a non-negative integer"}
+```
+
+Indexes start at zero. Syntax errors report a line and column. For duplicate keys, inspect the indicated document. Recheck after each fix. Without the flag, invalid receipts still print `invalid restore receipt`. Incorrect command-line arguments use the usual help text.
+
+A well-formed receipt exits with code 0. Inspect `decision` even when the process succeeds. For example, two conflicting versions produce `blocked`. With `--explain` the normal result gains an `explain` array. The new diagnostic messages omit submitted values. **Keep the full result local.** The original receipt can still contain relative paths, version conflicts and entrypoint names.
+
+## 定位第一处错误
+
+在解压目录运行 `python3 scripts/check.py --explain examples/demo.json`，可以看到为什么缺少封面会影响导出。脚本只读，不会自动修改或执行项目。
+
+格式有误时退出码为 2，诊断写入标准错误。`manifest.files[0].size` 指清单第一条文件记录的字节数，数组从 0 开始编号。逐项修正后重跑。JSON 语法错误会提示行列，重复键会指明要检查的文档。省略参数仍显示原有的简短提示。
+
+格式正确时退出码为 0，仍要检查 `decision`。版本冲突会得到 `blocked`。新增说明不回显输入值，完整结果仍可能含相对路径和入口名称，请保留在本地。

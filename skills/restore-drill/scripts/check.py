@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read-only restore receipt checker for a declared synthetic workspace."""
 
 import argparse
@@ -6,8 +5,8 @@ import hashlib
 import json
 import re
 import sys
-from pathlib import Path, PurePosixPath
 import unicodedata
+from pathlib import Path, PurePosixPath
 
 PORTABLE_COMPONENT = re.compile(r'^[^<>:"/\\|?*\x00-\x1f\x7f]{1,160}$')
 WINDOWS_RESERVED = (
@@ -21,6 +20,16 @@ class DuplicateKey(ValueError):
     pass
 
 
+class InputError(ValueError):
+    """Safe, field-level input error used only by --explain."""
+
+    def __init__(self, field, problem, fix):
+        super().__init__(problem)
+        self.field = field
+        self.problem = problem
+        self.fix = fix
+
+
 def _pairs(pairs):
     out = {}
     for key, value in pairs:
@@ -30,14 +39,61 @@ def _pairs(pairs):
     return out
 
 
-def load_json(path):
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(
-            handle,
-            object_pairs_hook=_pairs,
-            parse_constant=lambda _: (_ for _ in ()).throw(
-                ValueError("non-finite number")
-            ),
+def load_json(path, field="JSON document"):
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            return json.load(
+                handle,
+                object_pairs_hook=_pairs,
+                parse_constant=lambda _: (_ for _ in ()).throw(
+                    ValueError("non-finite number")
+                ),
+            )
+    except DuplicateKey:
+        raise InputError(field, "contains a duplicate key", "remove the duplicate key")
+    except json.JSONDecodeError as exc:
+        raise InputError(
+            field,
+            "is not valid JSON",
+            f"check JSON syntax at line {exc.lineno}, column {exc.colno}",
+        )
+    except UnicodeDecodeError:
+        raise InputError(field, "is not valid UTF-8", "save the JSON as UTF-8")
+    except ValueError as exc:
+        if str(exc) == "non-finite number":
+            raise InputError(
+                field, "contains a non-finite number", "use a finite JSON number"
+            )
+        raise InputError(
+            field,
+            "contains an invalid number",
+            "use standard JSON numbers within the supported range",
+        )
+    except RecursionError:
+        raise InputError(
+            field, "is too deeply nested", "use the flat schema in format.md"
+        )
+    except OSError:
+        raise InputError(
+            field if field == "input" else "input.manifest",
+            "cannot be read",
+            "check that the JSON file exists and is readable",
+        )
+
+
+def require_keys(row, field, *keys):
+    if not isinstance(row, dict):
+        raise InputError(field, "must be an object", "use the documented JSON object")
+    for key in keys:
+        if key not in row:
+            raise InputError(
+                f"{field}.{key}",
+                "is missing",
+                "add the required field with the type in format.md",
+            )
+    if len(row) != len(keys):
+        raise InputError(
+            field, "contains an unexpected key", "keep only " + ", ".join(keys)
         )
 
 
@@ -62,27 +118,25 @@ def relpath(value):
 
 
 def portable_component(value):
-    if (
+    return not (
         not PORTABLE_COMPONENT.fullmatch(value)
         or any(unicodedata.category(ch) in ("Cc", "Cs") for ch in value)
         or value != value.strip()
         or value.endswith((".", " "))
         or value.split(".", 1)[0].rstrip().upper() in WINDOWS_RESERVED
-    ):
-        return False
-    return True
+    )
 
 
-def safe_file(root, value):
-    p = root / relpath(value)
-    current = root
-    for part in p.relative_to(root).parts:
-        current = current / part
-        if current.is_symlink():
-            raise ValueError("symlink is not allowed")
-    if not p.exists() or not p.is_file():
-        return None
-    return p
+def safe_file(root, value, field):
+    try:
+        path = declared_path(root, value)
+        return path if path.is_file() else None
+    except (OSError, ValueError):
+        raise InputError(
+            field,
+            "is not a readable local file path",
+            "check the path and replace symbolic links with regular files",
+        )
 
 
 def declared_path(root, value):
@@ -104,122 +158,242 @@ def digest(path):
 
 
 def check(input_path):
-    spec = load_json(input_path)
-    if not isinstance(spec, dict) or set(spec) != {
-        "workspace",
-        "manifest",
-        "entrypoints",
-        "rebuildable",
-    }:
-        raise ValueError("invalid check specification")
+    spec = load_json(input_path, "input")
+    require_keys(spec, "input", "workspace", "manifest", "entrypoints", "rebuildable")
     base = input_path.parent
-    workspace = declared_path(base, spec["workspace"])
-    manifest_path = declared_path(base, spec["manifest"])
+    try:
+        workspace = declared_path(base, spec["workspace"])
+    except (TypeError, ValueError, OSError):
+        raise InputError(
+            "input.workspace",
+            "must be a safe relative path",
+            "use a relative path without .., an absolute prefix or a symlink",
+        )
+    try:
+        manifest_path = declared_path(base, spec["manifest"])
+    except (TypeError, ValueError, OSError):
+        raise InputError(
+            "input.manifest",
+            "must be a safe relative path",
+            "use a relative path to the manifest",
+        )
     if not workspace.is_dir() or workspace.is_symlink():
-        raise ValueError("workspace is unavailable")
-    manifest = load_json(manifest_path)
-    if not isinstance(manifest, dict) or set(manifest) != {
-        "files",
-        "dependencies",
-        "versions",
-    }:
-        raise ValueError("invalid manifest")
+        raise InputError(
+            "input.workspace",
+            "is unavailable",
+            "point workspace to an existing directory",
+        )
+    manifest = load_json(manifest_path, "manifest")
+    require_keys(manifest, "manifest", "files", "dependencies", "versions")
     files = manifest["files"]
-    if not isinstance(files, list) or not files:
-        raise ValueError("invalid files")
+    if not isinstance(files, list):
+        raise InputError(
+            "manifest.files", "must be an array", "provide one object per declared file"
+        )
+    if not files:
+        raise InputError(
+            "manifest.files", "must not be empty", "declare at least one restored file"
+        )
     seen = set()
     missing, mismatched, restored = [], [], []
-    for row in files:
-        if not isinstance(row, dict) or set(row) != {"path", "sha256", "size"}:
-            raise ValueError("invalid file row")
-        path = str(relpath(row["path"]))
-        if (
-            path in seen
-            or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
-            or isinstance(row["size"], bool)
-            or not isinstance(row["size"], int)
-            or row["size"] < 0
+    for index, row in enumerate(files):
+        field = f"manifest.files[{index}]"
+        require_keys(row, field, "path", "sha256", "size")
+        try:
+            path = str(relpath(row["path"]))
+        except (TypeError, ValueError):
+            raise InputError(
+                f"manifest.files[{index}].path",
+                "must be a safe relative path",
+                "use forward slashes and no absolute, parent or trailing-space components",
+            )
+        if path in seen:
+            raise InputError(
+                field + ".path",
+                "duplicates an earlier file path",
+                "keep one declaration per path",
+            )
+        if not isinstance(row["sha256"], str) or not re.fullmatch(
+            r"[0-9a-f]{64}", row["sha256"]
         ):
-            raise ValueError("invalid file row")
+            raise InputError(
+                field + ".sha256",
+                "is not a SHA-256 digest",
+                "use 64 lowercase hexadecimal characters from the trusted inventory",
+            )
+        if type(row["size"]) is not int or row["size"] < 0:
+            raise InputError(
+                field + ".size",
+                "is not a valid byte count",
+                "use a non-negative integer",
+            )
         seen.add(path)
-        found = safe_file(workspace, path)
-        if found is None:
-            missing.append(path)
-        elif found.stat().st_size != row["size"] or digest(found) != row["sha256"]:
-            mismatched.append(path)
-        else:
-            restored.append(path)
+        try:
+            found = safe_file(workspace, path, field + ".path")
+            if found is None:
+                missing.append(path)
+            elif found.stat().st_size != row["size"] or digest(found) != row["sha256"]:
+                mismatched.append(path)
+            else:
+                restored.append(path)
+        except OSError:
+            raise InputError(
+                field + ".path",
+                "cannot be read",
+                "check local file access before repeating the audit",
+            )
     deps = manifest["dependencies"]
     if not isinstance(deps, list):
-        raise ValueError("invalid dependencies")
+        raise InputError(
+            "manifest.dependencies",
+            "must be an array",
+            "provide one dependency object per declared dependency",
+        )
     dependency_missing = []
 
     def add_unique(items, value):
         if value not in items:
             items.append(value)
 
-    for row in deps:
-        if (
-            not isinstance(row, dict)
-            or set(row) != {"name", "requires"}
-            or not isinstance(row["name"], str)
-            or not isinstance(row["requires"], list)
-        ):
-            raise ValueError("invalid dependency row")
+    for index, row in enumerate(deps):
+        field = f"manifest.dependencies[{index}]"
+        require_keys(row, field, "name", "requires")
+        if not isinstance(row["name"], str):
+            raise InputError(
+                field + ".name", "must be a string", "use a short non-empty label"
+            )
+        if not isinstance(row["requires"], list):
+            raise InputError(
+                field + ".requires",
+                "must be an array",
+                "list the required relative paths",
+            )
         if not row["name"].strip() or row["name"] != row["name"].strip():
-            raise ValueError("invalid dependency row")
-        for required in row["requires"]:
-            if safe_file(workspace, required) is None:
-                add_unique(dependency_missing, f"{row['name']}:{relpath(required)}")
+            raise InputError(
+                f"manifest.dependencies[{index}].name",
+                "must be non-empty and trimmed",
+                "use a short label without leading or trailing whitespace",
+            )
+        for required_index, required in enumerate(row["requires"]):
+            try:
+                required_path = str(relpath(required))
+            except (TypeError, ValueError):
+                raise InputError(
+                    f"manifest.dependencies[{index}].requires[{required_index}]",
+                    "must be a safe relative path",
+                    "use a relative forward-slash path",
+                )
+            if (
+                safe_file(
+                    workspace, required_path, f"{field}.requires[{required_index}]"
+                )
+                is None
+            ):
+                add_unique(dependency_missing, f"{row['name']}:{required_path}")
     versions = manifest["versions"]
     if not isinstance(versions, list):
-        raise ValueError("invalid versions")
+        raise InputError(
+            "manifest.versions",
+            "must be an array",
+            "provide one path/version object per declaration",
+        )
     version_paths = {}
-    for row in versions:
+    for index, row in enumerate(versions):
+        field = f"manifest.versions[{index}]"
+        require_keys(row, field, "path", "version")
         if (
-            not isinstance(row, dict)
-            or set(row) != {"path", "version"}
-            or not isinstance(row["version"], str)
+            not isinstance(row["version"], str)
             or not row["version"].strip()
             or row["version"] != row["version"].strip()
         ):
-            raise ValueError("invalid version row")
-        path = str(relpath(row["path"]))
+            raise InputError(
+                field + ".version",
+                "must be a non-empty string",
+                "use a version without surrounding whitespace",
+            )
+        try:
+            path = str(relpath(row["path"]))
+        except (TypeError, ValueError):
+            raise InputError(
+                f"manifest.versions[{index}].path",
+                "must be a safe relative path",
+                "use a relative forward-slash path",
+            )
         version_paths.setdefault(path, []).append(row["version"])
     conflicts = sorted(
         path for path, values in version_paths.items() if len(set(values)) > 1
     )
     entrypoints = spec["entrypoints"]
-    if not isinstance(entrypoints, list) or not entrypoints:
-        raise ValueError("invalid entrypoints")
+    if not isinstance(entrypoints, list):
+        raise InputError(
+            "input.entrypoints",
+            "must be an array",
+            "provide one entrypoint object per runnable entry",
+        )
+    if not entrypoints:
+        raise InputError(
+            "input.entrypoints", "must not be empty", "provide at least one entrypoint"
+        )
     names = set()
     entry_missing = []
     runnable = []
-    for row in entrypoints:
-        if (
-            not isinstance(row, dict)
-            or set(row) != {"name", "path", "requires"}
-            or not isinstance(row["name"], str)
-            or not isinstance(row["requires"], list)
-        ):
-            raise ValueError("invalid entrypoint")
+    for index, row in enumerate(entrypoints):
+        field = f"input.entrypoints[{index}]"
+        require_keys(row, field, "name", "path", "requires")
+        if not isinstance(row["name"], str):
+            raise InputError(
+                field + ".name", "must be a string", "use a short non-empty label"
+            )
+        if not isinstance(row["requires"], list):
+            raise InputError(
+                field + ".requires",
+                "must be an array",
+                "list the required relative paths",
+            )
         if (
             not row["name"].strip()
             or row["name"] != row["name"].strip()
             or row["name"] in names
         ):
-            raise ValueError("invalid entrypoint")
+            raise InputError(
+                f"input.entrypoints[{index}].name",
+                "has a blank, untrimmed or duplicate name",
+                "use one unique non-empty entrypoint name",
+            )
         names.add(row["name"])
-        entry_path = str(relpath(row["path"]))
-        required = [str(relpath(x)) for x in row["requires"]]
-        if safe_file(workspace, entry_path) is None:
+        try:
+            entry_path = str(relpath(row["path"]))
+        except (TypeError, ValueError):
+            raise InputError(
+                f"input.entrypoints[{index}].path",
+                "must be a safe relative path",
+                "use a relative forward-slash path",
+            )
+        required = []
+        for required_index, value in enumerate(row["requires"]):
+            try:
+                required.append(str(relpath(value)))
+            except (TypeError, ValueError):
+                raise InputError(
+                    f"input.entrypoints[{index}].requires[{required_index}]",
+                    "must be a safe relative path",
+                    "use a relative forward-slash path",
+                )
+        complete = True
+        if safe_file(workspace, entry_path, field + ".path") is None:
             add_unique(entry_missing, entry_path)
-        for required_path in required:
-            if safe_file(workspace, required_path) is None:
+            complete = False
+        for required_index, required_path in enumerate(required):
+            if (
+                safe_file(
+                    workspace, required_path, f"{field}.requires[{required_index}]"
+                )
+                is None
+            ):
                 add_unique(entry_missing, required_path)
+                complete = False
         if (
-            safe_file(workspace, entry_path)
-            and not any(safe_file(workspace, x) is None for x in required)
+            complete
             and not any(
                 x in missing or x in mismatched for x in [entry_path, *required]
             )
@@ -231,11 +405,23 @@ def check(input_path):
         ):
             runnable.append(row["name"])
     rebuildable = spec["rebuildable"]
-    if not isinstance(rebuildable, list) or any(
-        not isinstance(x, str) for x in rebuildable
-    ):
-        raise ValueError("invalid rebuildable")
-    rebuildable = [str(relpath(x)) for x in rebuildable]
+    if not isinstance(rebuildable, list):
+        raise InputError(
+            "input.rebuildable",
+            "must be an array",
+            "provide zero or more relative paths",
+        )
+    rebuildable_paths = []
+    for index, value in enumerate(rebuildable):
+        try:
+            rebuildable_paths.append(str(relpath(value)))
+        except (TypeError, ValueError):
+            raise InputError(
+                f"input.rebuildable[{index}]",
+                "must be a safe relative path",
+                "use a relative forward-slash path",
+            )
+    rebuildable = rebuildable_paths
     if mismatched or conflicts:
         decision = "blocked"
     elif dependency_missing or entry_missing or missing:
@@ -258,15 +444,97 @@ def check(input_path):
     }
 
 
+def explain_result(result):
+    """Add safe, field-only guidance for the opt-in CLI mode."""
+    decision = result["decision"]
+    notes = []
+    if decision == "ready":
+        notes.append(
+            {"status": "ok", "message": "declared files and entrypoint checks passed"}
+        )
+    if result["manifest"]["missing"]:
+        notes.append(
+            {
+                "field": "manifest.files",
+                "problem": "declared files are missing",
+                "fix": "retrieve the missing files from an approved source",
+            }
+        )
+    if result["manifest"]["mismatched"]:
+        notes.append(
+            {
+                "field": "manifest.files",
+                "problem": "declared bytes do not match",
+                "fix": "verify the source version and recover matching bytes",
+            }
+        )
+    if result["dependencies"]["missing"]:
+        notes.append(
+            {
+                "field": "manifest.dependencies",
+                "problem": "required files are missing",
+                "fix": "restore each dependency or mark it for human repair",
+            }
+        )
+    if result["entrypoints"]["missing"]:
+        notes.append(
+            {
+                "field": "input.entrypoints",
+                "problem": "entrypoint or direct requirement is missing",
+                "fix": "restore the missing path before treating the entrypoint as runnable",
+            }
+        )
+    if result["conflicts"]:
+        notes.append(
+            {
+                "field": "manifest.versions",
+                "problem": "a path has conflicting versions",
+                "fix": "choose one approved version before running the entrypoint",
+            }
+        )
+    if decision == "blocked" and not notes:
+        notes.append(
+            {
+                "status": "blocked",
+                "message": "review the hash or version evidence before proceeding",
+            }
+        )
+    result["explain"] = notes
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path)
+    parser.add_argument(
+        "--explain",
+        action="store_true",
+        help="show which field to check and suggest a next step",
+    )
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(check(args.input), ensure_ascii=False, separators=(",", ":")))
+        result = check(args.input)
+        if args.explain:
+            result = explain_result(result)
+        print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         return 0
-    except (OSError, ValueError, TypeError, json.JSONDecodeError, RecursionError):
-        print("invalid restore receipt", file=sys.stderr)
+    except (OSError, ValueError, TypeError, RecursionError) as exc:
+        if args.explain:
+            if not isinstance(exc, InputError):
+                exc = InputError(
+                    "input",
+                    "cannot be processed",
+                    "check the input schema, local file permissions and path lengths",
+                )
+            diagnostic = {
+                "error": "invalid_input",
+                "field": exc.field,
+                "problem": exc.problem,
+                "fix": exc.fix,
+            }
+            print(json.dumps(diagnostic, separators=(",", ":")), file=sys.stderr)
+        else:
+            print("invalid restore receipt", file=sys.stderr)
         return 2
 
 

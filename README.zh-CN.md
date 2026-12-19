@@ -27,9 +27,13 @@ python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examp
 
 **清单里的文件全对，恢复后为什么还是导不出？** 两份文件字节一致，导出依赖的封面却没进清单。换到完整工作区，再对比存在版本冲突的工作区。工具只核对文件和声明的依赖，不执行恢复出来的项目。
 
+在仓库根目录运行 `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` 查找缺失的依赖。遇到格式问题，[详细提示](skills/restore-drill/format.md#定位第一处错误)能定位到 `manifest.files[0].size` 这样的具体字段。
+
 **[商品卖点核对](skills/claim-match/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match) · [输入格式](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
 **同样是 450 毫升，哪一款真的带盖？** 敞口款可以保留容量卖点，带盖这句要删。画面里出现吸管和盒内附送吸管需要不同的人工标注。请先提取原子卖点，脚本按款型逐项比对，不读像素，也不判断译文。
+
+[这版标题能上架吗？](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/zh.html) 三款水瓶，分别核对材质、部件和装箱单。选完标题可以下载拆好的字段，在本地重跑。
 
 **[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
@@ -45,7 +49,7 @@ python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examp
 
 ## 单独使用一个 Skill
 
-[下载带校验清单的发布版](https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.0.1) · [本地体验反馈](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=zh)
+[下载带校验清单的发布版](https://github.com/shizhen-yi/agent-field-checks/releases/latest) · [本地体验反馈](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=zh)
 
 下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。
 
