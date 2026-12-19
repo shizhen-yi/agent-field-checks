@@ -1,0 +1,11 @@
+{
+  "offers": [
+    {"id": "Starter", "units": 1, "complete": true, "contents": {"tip": 2, "pouch": 1}, "total": 4},
+    {"id": "Set", "units": 5, "complete": true, "contents": {"tip": 10, "pouch": 1, "palette": 1}, "total": 17}
+  ],
+  "claims": [
+    {"id": "tips-per-pen", "item": "tip", "basis": "unit", "count": 2},
+    {"id": "pouch-per-pack", "item": "pouch", "basis": "pack", "count": 1},
+    {"id": "palette-per-pack", "item": "palette", "basis": "pack", "count": 1}
+  ]
+}

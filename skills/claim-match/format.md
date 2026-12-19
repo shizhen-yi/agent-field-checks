@@ -59,3 +59,40 @@ Exit 0 means every supplied field matches. Exit 1 means at least one `hold` or `
 每次只核一份报价。`target` 指定货号、套装、市场和日期，`claims` 列出要核的字段及值，`records` 只填已批准的对应记录。起止日都包含在内。所有值用字符串，大小写和单位必须一致。不能把图片、草稿或别款的装箱单当作当前记录。冲突时先移除整项承诺，等负责人核实。
 
 `evidence` 是实际用到的记录编号，`excluded` 解释哪些记录超出范围。退出码 0 只说明所列字段一致，1 表示需要删改或暂缓，2 表示输入有误。文案和图片仍需人工复核。
+
+## Shared pack counts
+
+Use `python3 scripts/pack.py examples/pack.json`. This optional command checks the numbers supplied by an editor. It does not parse a title, read an image, verify the supplier or decide whether the facts are current.
+
+### Prepare one comparison
+
+Use UTF-8 JSON with exactly two nonempty arrays, `offers` and `claims`. See the [complete input](examples/pack.json). Use the same primary item and accessory vocabulary throughout. Only compare options actually covered by the shared line.
+
+| Offer field | What to enter |
+| --- | --- |
+| `id` | Stable label for this sellable option. IDs appear in the report. |
+| `units` | Number of primary items per package, at least one. |
+| `contents` | Object mapping each accessory to its exact count in this package. Leave out the primary items. Use an empty object when no accessory count is known. |
+| `complete` | Boolean. Use `true` only for an exhaustive list. For a partial list, keep only counts known to be exact. |
+| `total` | Optional physical piece count, including all primary units and all accessories. Omit it if the supplier uses a different counting rule. |
+
+Each claim has a distinct `id`, an accessory key `item`, an exact `count` and `basis` of `unit` or `pack`. Use `count: 0` to test an exclusion. Counts are JSON integers from 0 to 10¹². Booleans and decimal numbers are invalid. Use trimmed printable names. Matching is exact and case sensitive. Duplicate IDs within an array, duplicate JSON keys and unknown fields are rejected.
+
+### Read the result
+
+- `unit` multiplies count by the number of primary units. Five pens and nine tips fail a claim of two per pen. The script uses integer equality and never rounds. A matching ratio alone cannot establish how items are individually packed.
+- `pack` compares the count once. A pouch per pack requires one pouch in both options.
+- A missing key in a complete list means zero. In an incomplete list it means unknown, including when testing an exclusion. An exact explicit zero is evidence even on a partial list.
+- A complete list must sum to `total` if supplied. A partial list may fall short. Neither can exceed the stated total. A discrepancy sends the whole offer to review. A total cannot fill in missing items.
+
+`claims[].offers[]` lists the required and observed counts. A null observation means unknown or inconsistent. `total_conflicts` shows where the numbers disagree. A confirmed mismatch in any trusted row gives `reject`. Otherwise an unresolved row gives `review`. Only consistent matches give `ready`. The overall decision uses that same precedence.
+
+Exit 0 means ready for editorial review, 1 means review or reject, and 2 means an input error. No decision permits automatic publication.
+
+### 中文示例
+
+在 [水彩笔清单](examples/pack.json) 中，入门装一支笔、两个笔头、一个袋子，共 4 件。组合装五支笔、十个笔头、一个袋子和一块调色盘，共 17 件。每支两个笔头、每包一个袋子都成立。共用标题不能承诺送调色盘。
+
+把组合装的笔头改为 9，总件数改为 16，第一项变成 `reject`。如果总件数仍是 17，清单内部矛盾，这款会进入 `review`。如果供应商只统计笔的支数，不应把这个数字填入 `total`。
+
+逐项核对所有规格。`unit` 按单件相乘，`pack` 按整包比较。只在清单明确完整时将 `complete` 设为 `true`。照片里出现适配器，完整清单明确列完全部随附物却没有它，可按零处理。清单不完整又没列明时，只能标为未知。

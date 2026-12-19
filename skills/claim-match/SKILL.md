@@ -1,8 +1,8 @@
 ---
 name: claim-match
-description: Check product claims against exact SKU facts, dated offers and human image annotations before publishing.
+description: Check product claims against exact SKU facts, dated offers, accessory counts across pack sizes and human image annotations before publishing.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Claim Match
@@ -51,3 +51,17 @@ python3 scripts/offer.py examples/offer.json
 The sample exits 1 on purpose. Keep the capacity, remove the lid claim and hold the strap claim for conflicting records. Cite the matching IDs. For a held field, leave all proposed values out of the draft until the editor resolves it. Check the actual text and images separately. Exit 0 covers only the supplied fields. Invalid input exits 2.
 
 先人工确认来源已获批准。审批状态不清的字段暂缓，脚本无法核实审批。套装、市场或日期变了，逐项重查。示例退出码为 1，容量保留，杯盖删掉，挂带等装箱单冲突解决后再写。
+
+## Is that per item or per package?
+
+For a shared title, use [the packing list check](format.md#shared-pack-counts). It checks each claim against every listed option. Ask for the active options first. Keep different revisions, markets and sales dates separate. Count the primary units and each accessory type in each package. Only mark a list complete when a source explicitly covers every item in the box.
+
+```sh
+python3 scripts/pack.py examples/pack.json
+```
+
+The first two claims are `ready`. The palette claim is `reject` for the shared title. Keep it only in the caption for the Set. Expect exit 1.
+
+Read every result, including `review` rows inside a rejected claim. Resolve inconsistent totals before using the list. Never convert a visible prop into a box item or infer individual wrapping from a pack count. Once the numbers work, reread the title and caption in plain language.
+
+**中文**　每件几个、每包几个要分开核对。逐款填写清单，不能用合照补齐缺项。总件数互相矛盾时先核实清单。数量符合也不能证明独立包装。

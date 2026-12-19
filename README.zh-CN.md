@@ -51,6 +51,14 @@ python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.js
 
 示例退出码为 1。`evidence` 列出依据，`excluded` 说明其他记录为何不适用。
 
+**五支笔配十个笔头、一个袋子。哪些卖点能写进共用标题？** [对照两份装箱单](skills/claim-match/format.md#shared-pack-counts)，按件和按包分开计算。
+
+```sh
+python3 skills/claim-match/scripts/pack.py skills/claim-match/examples/pack.json
+```
+
+前两条 `ready`，每支两个笔头，每包一个袋子。调色盘只在组合装里，共用标题应删掉这项，结果为 `reject`，退出码 1。
+
 ### SKU Claim Review
 
 [两款共用标题怎么写](docs/sku-review.md#中文) · 从每包 10 个替换笔头，算到每支笔配 2 个。附可复制的逐款核对步骤。

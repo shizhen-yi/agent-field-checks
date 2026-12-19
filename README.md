@@ -51,6 +51,14 @@ python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.js
 
 Expect exit 1. Look at `evidence` and `excluded`.
 
+**Five pens. Ten tips. One pouch.** Does the same title work for the single pen? [Compare both packing lists](skills/claim-match/format.md#shared-pack-counts).
+
+```sh
+python3 skills/claim-match/scripts/pack.py skills/claim-match/examples/pack.json
+```
+
+Two tips per pen and one pouch per pack each return `ready`. The palette belongs only to the Set, so the shared claim returns `reject` and the command exits 1.
+
 ### SKU Claim Review
 
 [One title for two packs](docs/sku-review.md) · Turn ten spare tips in a five-pen pack into a precise promise per pen. Includes an optional review prompt.
