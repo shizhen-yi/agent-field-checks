@@ -64,5 +64,81 @@
       "rebuildable": [],
       "runnable": []
     }
+  },
+  "claim-match": {
+    "demo": {
+      "decision": "reject",
+      "claims": [
+        {
+          "id": "c1",
+          "sku": "TRAVEL-450-OPEN",
+          "field": "lid",
+          "claimed": "included",
+          "recorded": "none",
+          "status": "contradicted",
+          "evidence": [
+            "sku:TRAVEL-450-OPEN"
+          ],
+          "reason": "value differs from SKU source"
+        },
+        {
+          "id": "c2",
+          "sku": "TRAVEL-450-OPEN",
+          "field": "capacity_ml",
+          "claimed": "450",
+          "recorded": "450",
+          "status": "supported",
+          "evidence": [
+            "sku:TRAVEL-450-OPEN"
+          ],
+          "reason": "exact SKU match"
+        }
+      ]
+    },
+    "ready": {
+      "decision": "ready",
+      "claims": [
+        {
+          "id": "c1",
+          "sku": "TRAVEL-450",
+          "field": "capacity_ml",
+          "claimed": "450",
+          "recorded": "450",
+          "status": "supported",
+          "evidence": [
+            "sku:TRAVEL-450"
+          ],
+          "reason": "exact SKU match"
+        },
+        {
+          "id": "c2",
+          "sku": "TRAVEL-450",
+          "field": "accessory",
+          "claimed": "straw",
+          "recorded": "straw",
+          "status": "supported",
+          "evidence": [
+            "sku:TRAVEL-450",
+            "img-closed"
+          ],
+          "reason": "exact SKU and visible annotation match"
+        }
+      ]
+    },
+    "other": {
+      "decision": "review",
+      "claims": [
+        {
+          "id": "c1",
+          "sku": "TRAVEL-450",
+          "field": "color",
+          "claimed": "blue",
+          "recorded": null,
+          "status": "unverified",
+          "evidence": [],
+          "reason": "SKU has no source field"
+        }
+      ]
+    }
   }
 }

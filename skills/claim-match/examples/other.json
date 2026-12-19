@@ -1,0 +1,33 @@
+{
+  "products": [
+    {
+      "sku": "TRAVEL-450",
+      "attributes": {
+        "capacity_ml": "450",
+        "lid": "included",
+        "accessory": "straw",
+        "material": "steel"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "sku": "TRAVEL-450",
+      "field": "color",
+      "value": "blue",
+      "text": "蓝色杯子。",
+      "lang": "zh"
+    }
+  ],
+  "images": [
+    {
+      "id": "img-closed",
+      "sku": "TRAVEL-450",
+      "visible": [
+        "closed cup"
+      ],
+      "packaging": []
+    }
+  ]
+}

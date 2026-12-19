@@ -1,0 +1,44 @@
+{
+  "products": [
+    {
+      "sku": "TRAVEL-450",
+      "attributes": {
+        "capacity_ml": "450",
+        "lid": "included",
+        "accessory": "straw",
+        "material": "steel"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "sku": "TRAVEL-450",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "450 ml travel cup.",
+      "lang": "en"
+    },
+    {
+      "id": "c2",
+      "sku": "TRAVEL-450",
+      "field": "accessory",
+      "value": "straw",
+      "text": "画面可见吸管。",
+      "lang": "zh"
+    }
+  ],
+  "images": [
+    {
+      "id": "img-closed",
+      "sku": "TRAVEL-450",
+      "visible": [
+        "closed cup",
+        "straw"
+      ],
+      "packaging": [
+        "straw"
+      ]
+    }
+  ]
+}

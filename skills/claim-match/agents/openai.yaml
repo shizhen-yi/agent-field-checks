@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claim Match"
+  short_description: "Check product claims against SKU facts and image annotations"
+  default_prompt: "Use $claim-match to audit product claims before a title or image is published."

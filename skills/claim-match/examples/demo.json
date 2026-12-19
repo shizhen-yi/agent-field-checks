@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "sku": "TRAVEL-450",
+      "attributes": {
+        "capacity_ml": "450",
+        "lid": "included",
+        "accessory": "straw",
+        "material": "steel"
+      }
+    },
+    {
+      "sku": "TRAVEL-450-OPEN",
+      "attributes": {
+        "capacity_ml": "450",
+        "lid": "none",
+        "accessory": "none",
+        "material": "steel"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "sku": "TRAVEL-450-OPEN",
+      "field": "lid",
+      "value": "included",
+      "text": "Lid included.",
+      "lang": "en"
+    },
+    {
+      "id": "c2",
+      "sku": "TRAVEL-450-OPEN",
+      "field": "capacity_ml",
+      "value": "450",
+      "text": "450 ml travel cup.",
+      "lang": "en"
+    }
+  ],
+  "images": [
+    {
+      "id": "img-open",
+      "sku": "TRAVEL-450-OPEN",
+      "visible": [
+        "open cup"
+      ],
+      "packaging": [
+        "cup"
+      ]
+    }
+  ]
+}
