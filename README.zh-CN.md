@@ -49,7 +49,31 @@ python3 skills/claim-match/scripts/check.py --review-copy skills/claim-match/exa
 python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.json
 ```
 
-示例退出码为 1。`evidence` 列出依据，`excluded` 说明其他记录为何不适用。要逐句审稿，可另用我贡献给 Agentic Awesome Skills 的 [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md)。
+示例退出码为 1。`evidence` 列出依据，`excluded` 说明其他记录为何不适用。
+
+### SKU Claim Review
+
+[两款共用标题怎么写](docs/sku-review.md#中文) · 从每包 10 个替换笔头，算到每支笔配 2 个。附可复制的逐款核对步骤。
+
+**照片里的第二节电池，能写进标题吗？**
+
+[试着改一句商品文案](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/zh.html#sku-review)。F7 的说明卡只确认机内装有一节电池。照片里还有一节，装箱清单却拿不到。先保留能确认的部分，图注可以写“图中另有一节电池，是否随附待确认”。
+
+我把这套逐句审稿流程贡献给了 [Agentic Awesome Skills v22.8.0](https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md)，名称是 **SKU Claim Review**。它接受草稿和来源文字。上面的 Claim Match 使用整理过的 JSON 字段，可以独立运行。两个工具分别安装。
+
+在新建的空目录里，先把固定版本放进 `stage` 供检查。
+
+```sh
+gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v22.8.0 --dir ./stage
+```
+
+读过 `stage/sku-claim-review/SKILL.md` 后，如需在新的 Git 项目中使用，执行下面的命令。在新 Codex 会话里输入 `$sku-claim-review`，贴入虚构练习。
+
+```sh
+gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v22.8.0 --agent codex --scope project
+```
+
+我在 macOS arm64 上用 GitHub CLI 2.108.0 验过这两条命令。仓库很大，只按技能名搜索和路径预览都失败了。[查看复测记录](https://github.com/cli/cli/issues/15351#issuecomment-7872802853)
 
 **[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 

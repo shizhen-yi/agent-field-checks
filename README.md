@@ -49,7 +49,31 @@ Look under `wording_review`. For each language, the wrong unit and the minus sig
 python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.json
 ```
 
-Expect exit 1. Look at `evidence` and `excluded`. For a free-form draft, see the separate [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md) I contributed to Agentic Awesome Skills.
+Expect exit 1. Look at `evidence` and `excluded`.
+
+### SKU Claim Review
+
+[One title for two packs](docs/sku-review.md) · Turn ten spare tips in a five-pen pack into a precise promise per pen. Includes an optional review prompt.
+
+**Does the second battery come in the box?**
+
+[Try the listing edit](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/#sku-review). The F7 quick card confirms one installed battery. A second cell appears in the photo, but there’s no packing list. A caption can leave that open. “Second battery shown. Inclusion unconfirmed.”
+
+I contributed **SKU Claim Review** to [Agentic Awesome Skills v22.8.0](https://github.com/sickn33/agentic-awesome-skills/blob/v22.8.0/skills/sku-claim-review/SKILL.md). It works from draft copy and source notes. Claim Match runs its own Python checks on prepared JSON fields. You can use either independently.
+
+To inspect the upstream Skill, start in an empty folder and stage the pinned version.
+
+```sh
+gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v22.8.0 --dir ./stage
+```
+
+Review `stage/sku-claim-review/SKILL.md`. To use it in a fresh Git project, run the following there. In a new Codex session, invoke `$sku-claim-review` and paste the fictional exercise.
+
+```sh
+gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v22.8.0 --agent codex --scope project
+```
+
+I tested both commands on macOS arm64 with GitHub CLI 2.108.0. Use the explicit path shown here. Name-only discovery and path preview failed on this large repository. [Installation test results](https://github.com/cli/cli/issues/15351#issuecomment-7872802853)
 
 **[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
