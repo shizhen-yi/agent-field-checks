@@ -34,6 +34,68 @@ class RestoreTests(unittest.TestCase):
         self.assertEqual(result["runnable"], ["export"])
         self.assertEqual(result["manifest"]["restored"], 3)
 
+    def test_portable_names_keep_forward_slashes_and_internal_spaces(self):
+        for value in ("项目/导出 2.json", "résumé/notes.md", "資料/チェック.txt"):
+            self.assertEqual(str(check.relpath(value)), value)
+
+    def test_invalid_components_do_not_become_valid_with_unicode(self):
+        for value in (
+            "目录/../项目",
+            "文档/COM1.txt",
+            "项目/con .json",
+            "资料/文件.",
+            "a\\u0085b",
+            "文件/ 说明",
+            "项目/文件\\\\其他",
+            "a\\ud800b",
+        ):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                check.relpath(value)
+
+    def test_unicode_relative_paths_are_supported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workspace = root / "工作区/项目"
+            workspace.mkdir(parents=True)
+            payload = workspace / "导出.json"
+            payload.write_text('{"ok":true}\n', encoding="utf-8")
+            inventory = {
+                "files": [
+                    {
+                        "path": "项目/导出.json",
+                        "sha256": check.digest(payload),
+                        "size": payload.stat().st_size,
+                    }
+                ],
+                "dependencies": [{"name": "导出", "requires": ["项目/导出.json"]}],
+                "versions": [{"path": "项目/导出.json", "version": "1.0.0"}],
+            }
+            (root / "清单.json").write_text(
+                json.dumps(inventory, ensure_ascii=False), encoding="utf-8"
+            )
+            spec_path = root / "检查.json"
+            spec_path.write_text(
+                json.dumps(
+                    {
+                        "workspace": "工作区",
+                        "manifest": "清单.json",
+                        "entrypoints": [
+                            {
+                                "name": "导出",
+                                "path": "项目/导出.json",
+                                "requires": ["项目/导出.json"],
+                            }
+                        ],
+                        "rebuildable": [],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            result = check.check(spec_path)
+            self.assertEqual(result["decision"], "ready")
+            self.assertEqual(result["runnable"], ["导出"])
+
     def test_version_conflict_is_blocked(self):
         result = self.load("other.json")
         self.assertEqual(result["decision"], "blocked")

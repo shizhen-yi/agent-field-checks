@@ -2,7 +2,7 @@
 name: restore-drill
 description: Check whether a restored workspace is complete, repairable, and runnable from a declared manifest
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Restore Drill

@@ -34,6 +34,8 @@ python3 tools/compare.py
 
 ## Run one Skill
 
+[Versioned downloads and checksums](https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.0.1) · [Draft a field note locally](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=en)
+
 Download one ZIP. Check its SHA-256 against [the list](packages/SHA256SUMS.txt), then extract it into an empty folder named after the Skill. Keep `SKILL.md` directly inside that folder. Read the instructions or point a compatible host at the folder. Host discovery varies.
 
 From the extracted folder run `python3 scripts/check.py examples/demo.json`. Substitute `ready.json` or `other.json` for two more cases. Exit 0 means valid input. Read `decision` before acting. Inspect [every expected result](docs/results.json). Use only trusted local paths. All bundled data is fictional.

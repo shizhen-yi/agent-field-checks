@@ -17,6 +17,10 @@ The result uses `ready`, `repair`, or `blocked`. `manifest.missing` and `manifes
 
 中文范围与限制：工具只读取输入 JSON、工作区文件和哈希声明，输出 `ready`、`repair` 或 `blocked`；不会运行入口、导入项目模块、联网、修复文件或推断未声明的依赖。`entrypoints.missing` 会独立复核入口的 `path` 和 `requires`，所以清单依赖列表漏写时也不会误报 `runnable`。`ready` 只代表这组本地合成字节通过校验，不代表真实应用启动、外部服务可用或迁移完整。
 
-Provide at least one entrypoint. Use portable relative paths with forward slashes and component names of 1 to 160 ASCII letters, digits, underscores, dots or hyphens. Size and digest cover only files in the inventory. Additional dependencies are checked for presence.
+Provide at least one entrypoint. Use portable relative paths with forward slashes. Each component may be 1 to 160 Unicode characters, including Chinese names, but must not contain control characters, platform separators, reserved Windows device names, or trailing spaces/dots. Size and digest cover only files in the inventory. Additional dependencies are checked for presence.
 
-至少声明一个入口。相对路径用正斜线分隔，每段限 1 至 160 个英文字母、数字、下划线、点或连字符。清单外依赖只检查存在性。
+至少声明一个入口。相对路径用正斜线分隔，每段限 1 至 160 个 Unicode 字符，支持中文文件名；仍拒绝控制字符、平台分隔符、Windows 保留设备名以及以空格或点结尾的段。清单外依赖只检查存在性。
+
+A relative path such as `项目/导出 2.json` works in the manifest and entrypoint declarations. Use the same spelling in both places. Preserve the file's original Unicode normalization. Host filesystem limits still apply.
+
+清单与入口声明可以写 `项目/导出 2.json`，两处拼写需一致。保留原文件名的 Unicode 形式。路径长度仍受所在文件系统限制。

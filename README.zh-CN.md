@@ -34,6 +34,8 @@ python3 tools/compare.py
 
 ## 单独使用一个 Skill
 
+[下载带校验清单的发布版](https://github.com/shizhen-yi/agent-field-checks/releases/tag/v1.0.1) · [本地体验反馈](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-field-checks&lang=zh)
+
 下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。
 
 在解压目录运行 `python3 scripts/check.py examples/demo.json`，把文件名换成 `ready.json` 或 `other.json` 可对照另外两种结果。退出码为零只表示输入有效，采取行动前要看 `decision`。[查看全部输出](docs/results.json)。仅使用可信本地路径。示例均为虚构。

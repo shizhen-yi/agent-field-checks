@@ -6,9 +6,15 @@ import hashlib
 import json
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import unicodedata
 
-IDENT = re.compile(r"^[A-Za-z0-9_.-]{1,160}$")
+PORTABLE_COMPONENT = re.compile(r'^[^<>:"/\\|?*\x00-\x1f\x7f]{1,160}$')
+WINDOWS_RESERVED = (
+    {"CON", "PRN", "AUX", "NUL"}
+    | {f"COM{number}" for number in range(1, 10)}
+    | {f"LPT{number}" for number in range(1, 10)}
+)
 
 
 class DuplicateKey(ValueError):
@@ -45,14 +51,26 @@ def relpath(value):
         or value.endswith(("/", "/."))
     ):
         raise ValueError("invalid relative path")
-    p = Path(value)
+    p = PurePosixPath(value)
     if (
         p.is_absolute()
         or ".." in p.parts
-        or any(not IDENT.fullmatch(x) for x in p.parts)
+        or any(not portable_component(x) for x in p.parts)
     ):
         raise ValueError("invalid relative path")
     return p
+
+
+def portable_component(value):
+    if (
+        not PORTABLE_COMPONENT.fullmatch(value)
+        or any(unicodedata.category(ch) in ("Cc", "Cs") for ch in value)
+        or value != value.strip()
+        or value.endswith((".", " "))
+        or value.split(".", 1)[0].rstrip().upper() in WINDOWS_RESERVED
+    ):
+        return False
+    return True
 
 
 def safe_file(root, value):
