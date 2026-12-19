@@ -1,0 +1,8 @@
+{
+  "files": [
+    {"path": "project/export.json", "sha256": "783611bdae07d100ce97118f23e78ca12c1967b7d6174e6d226ab0c496fc60bd", "size": 42},
+    {"path": "project/config.json", "sha256": "779941722a7101eb4231dc23c02c43e31ef986ab6e13f4926e39b8d8fc3f9bea", "size": 67}
+  ],
+  "dependencies": [{"name": "export", "requires": ["project/export.json", "project/assets/cover.txt"]}],
+  "versions": [{"path": "project/export.json", "version": "1.0.0"}]
+}

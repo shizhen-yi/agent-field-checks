@@ -1,0 +1,68 @@
+{
+  "restore-drill": {
+    "demo": {
+      "decision": "repair",
+      "manifest": {
+        "checked": 2,
+        "restored": 2,
+        "missing": [],
+        "mismatched": []
+      },
+      "dependencies": {
+        "missing": [
+          "export:project/assets/cover.txt"
+        ]
+      },
+      "entrypoints": {
+        "missing": [
+          "project/assets/cover.txt"
+        ]
+      },
+      "conflicts": [],
+      "rebuildable": [
+        "project/assets/cover.txt"
+      ],
+      "runnable": []
+    },
+    "ready": {
+      "decision": "ready",
+      "manifest": {
+        "checked": 3,
+        "restored": 3,
+        "missing": [],
+        "mismatched": []
+      },
+      "dependencies": {
+        "missing": []
+      },
+      "entrypoints": {
+        "missing": []
+      },
+      "conflicts": [],
+      "rebuildable": [],
+      "runnable": [
+        "export"
+      ]
+    },
+    "other": {
+      "decision": "blocked",
+      "manifest": {
+        "checked": 3,
+        "restored": 3,
+        "missing": [],
+        "mismatched": []
+      },
+      "dependencies": {
+        "missing": []
+      },
+      "entrypoints": {
+        "missing": []
+      },
+      "conflicts": [
+        "project/export.json"
+      ],
+      "rebuildable": [],
+      "runnable": []
+    }
+  }
+}

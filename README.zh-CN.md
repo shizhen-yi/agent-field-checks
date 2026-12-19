@@ -1,0 +1,36 @@
+# Agent Field Checks
+
+[English](README.md)
+
+**清单里的文件全对，恢复后为什么还是导不出？**
+
+清单只列了两份文件，导出却需要三份。先运行第一条命令找出漏掉的封面，再换个输入，看什么时候才能放行。
+
+```sh
+cd skills/restore-drill
+python3 scripts/check.py examples/demo.json
+python3 scripts/check.py examples/ready.json
+```
+
+第一次会看到 2/2 恢复、结论 `repair`。第二次是 3/3、结论 `ready`。只需 Python 3.9 及以上版本和标准库，可以离线执行。
+
+## 挑一个场景试试
+
+**[恢复演练](skills/restore-drill/SKILL.md)** · [输入格式](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
+
+清单里两份文件逐字节一致，导出依赖的封面却没进清单。换到完整工作区，再对比存在版本冲突的工作区。工具只核对文件和声明的依赖，不执行恢复出来的项目。
+
+## 单独使用一个 Skill
+
+下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。
+
+在解压目录运行 `python3 scripts/check.py examples/demo.json`，把文件名换成 `ready.json` 或 `other.json` 可对照另外两种结果。退出码为零只表示输入有效，采取行动前要看 `decision`。[查看全部输出](docs/results.json)。仅使用可信本地路径。示例均为虚构。
+
+## 从仓库根目录复测
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 tools/verify.py
+```
+
+验证器逐文件比较源码和压缩包，再分别从两处运行每个样例，与留存的结果对照。[MIT](LICENSE)

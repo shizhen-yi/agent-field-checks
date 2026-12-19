@@ -1,0 +1,4 @@
+interface:
+  display_name: "Restore Drill"
+  short_description: "Check restored files, dependencies and version conflicts"
+  default_prompt: "Use $restore-drill to check whether this restored workspace is ready, repairable or blocked."

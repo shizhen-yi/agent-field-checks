@@ -1,0 +1,6 @@
+{
+  "workspace": "workspace-gap",
+  "manifest": "inventory.json",
+  "entrypoints": [{"name": "export", "path": "project/export.json", "requires": ["project/export.json", "project/assets/cover.txt"]}],
+  "rebuildable": ["project/assets/cover.txt"]
+}

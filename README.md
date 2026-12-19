@@ -1,0 +1,36 @@
+# Agent Field Checks
+
+[简体中文](README.zh-CN.md)
+
+**All listed files match. Why can’t the restored project export?**
+
+The inventory covers two files. The export needs three. Run the first check to find the missing cover, then change the input to see when the project clears review.
+
+```sh
+cd skills/restore-drill
+python3 scripts/check.py examples/demo.json
+python3 scripts/check.py examples/ready.json
+```
+
+Look for `repair` with 2/2 files restored, then `ready` with 3/3. Both commands run offline with Python 3.9+ and the standard library.
+
+## Pick one check
+
+**[Restore Drill](skills/restore-drill/SKILL.md)** · [Input](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
+
+Two recorded files match byte for byte. The exporter also needs a cover that was never listed. Compare the missing asset with a complete workspace and a conflicting version history. The checker reads files and declarations without executing the recovered project.
+
+## Run one Skill
+
+Download one ZIP. Check its SHA-256 against [the list](packages/SHA256SUMS.txt), then extract it into an empty folder named after the Skill. Keep `SKILL.md` directly inside that folder. Read the instructions or point a compatible host at the folder. Host discovery varies.
+
+From the extracted folder run `python3 scripts/check.py examples/demo.json`. Substitute `ready.json` or `other.json` for two more cases. Exit 0 means valid input. Read `decision` before acting. Inspect [every expected result](docs/results.json). Use only trusted local paths. All bundled data is fictional.
+
+## Verify from the repository root
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 tools/verify.py
+```
+
+The verifier compares source and archive files, then replays each case from both locations against the saved results. [MIT](LICENSE)

@@ -1,0 +1,6 @@
+{
+  "workspace": "workspace",
+  "manifest": "ready-inventory.json",
+  "entrypoints": [{"name": "export", "path": "project/export.json", "requires": ["project/export.json", "project/assets/cover.txt"]}],
+  "rebuildable": []
+}

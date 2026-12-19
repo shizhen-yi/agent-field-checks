@@ -1,0 +1,22 @@
+# Input format
+
+The input is one JSON object whose paths are relative to the input file. `workspace` and `manifest` are local declarations only; the checker reads bytes and never executes a project.
+
+```json
+{
+  "workspace": "workspace-gap",
+  "manifest": "inventory.json",
+  "entrypoints": [{"name": "export", "path": "project/export.json", "requires": ["project/assets/cover.txt"]}],
+  "rebuildable": ["project/assets/cover.txt"]
+}
+```
+
+The manifest has `files`, `dependencies`, and `versions`. Each file row has a relative `path`, lowercase SHA-256 `sha256`, and byte `size`. Each dependency row has a `name` and `requires` array of relative paths. Each version row has a relative `path` and a version string. The checker does not trust a path, execute an entrypoint, or infer dependencies from source code.
+
+The result uses `ready`, `repair`, or `blocked`. `manifest.missing` and `manifest.mismatched` contain relative paths. `dependencies.missing` contains a dependency name and relative path. `entrypoints.missing` independently contains missing entrypoint or `requires` paths, even when `dependencies` is empty. `conflicts` contains paths with more than one declared version. `runnable` contains only declared entrypoint names whose path and direct requirements are present, whose declared bytes match, and whose manifest has no version conflict. Empty or whitespace-only entrypoint names and versions, duplicate entrypoint names and non-canonical paths are invalid.
+
+中文范围与限制：工具只读取输入 JSON、工作区文件和哈希声明，输出 `ready`、`repair` 或 `blocked`；不会运行入口、导入项目模块、联网、修复文件或推断未声明的依赖。`entrypoints.missing` 会独立复核入口的 `path` 和 `requires`，所以清单依赖列表漏写时也不会误报 `runnable`。`ready` 只代表这组本地合成字节通过校验，不代表真实应用启动、外部服务可用或迁移完整。
+
+Provide at least one entrypoint. Use portable relative paths with forward slashes and component names of 1 to 160 ASCII letters, digits, underscores, dots or hyphens. Size and digest cover only files in the inventory. Additional dependencies are checked for presence.
+
+至少声明一个入口。相对路径用正斜线分隔，每段限 1 至 160 个英文字母、数字、下划线、点或连字符。清单外依赖只检查存在性。
