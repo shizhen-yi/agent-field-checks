@@ -10,6 +10,17 @@
 python3 tools/compare.py
 ```
 
+## 在 Codex 项目里试一个 Skill
+
+准备好 Node.js、Git 和 Python 3.9+，在空项目中使用兼容 POSIX 的终端。第一条命令会联网下载创意去留并创建 `skills-lock.json`，同名 Skill 可能被覆盖。检查文件后再运行第二条。
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill idea-gate --agent codex --copy
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/demo.json
+```
+
+查看 `decision`，这次应为 `stop`。将 `demo.json` 换成 `ready.json`，结果应为 `pilot`。[在线示例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate)提供每个场景对应的两条命令。这里已关闭 [Skills CLI](https://www.skills.sh/docs/cli) 的遥测。只用 Python 可以[直接解压 ZIP](#单独使用一个-skill)。
+
 ## 挑一个场景试试
 
 **[恢复演练](skills/restore-drill/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=restore-drill) · [输入格式](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)

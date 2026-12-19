@@ -10,6 +10,17 @@ From the repository root, run all 15 cases and compare the decisions side by sid
 python3 tools/compare.py
 ```
 
+## Try one Skill in Codex
+
+In a fresh project, use a POSIX shell with Node.js, Git and Python 3.9+. The first command downloads Idea Gate and creates `skills-lock.json`. Review the files before running the check. An existing Skill with the same name may be overwritten.
+
+```sh
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx skills@1.11.0 add shizhen-yi/agent-field-checks --skill idea-gate --agent codex --copy
+python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examples/demo.json
+```
+
+Look for `stop` in the `decision` field. Change `demo.json` to `ready.json` to see `pilot`. The [interactive examples](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=idea-gate) show both commands for each case. The [Skills CLI](https://www.skills.sh/docs/cli) runs here with telemetry disabled. For Python alone, [use a ZIP](#run-one-skill).
+
 ## Pick one check
 
 **[Restore Drill](skills/restore-drill/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=restore-drill) · [Input](skills/restore-drill/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/restore-drill.zip)
