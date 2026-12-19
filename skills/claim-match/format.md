@@ -25,3 +25,37 @@ For an exact SKU match the following additional checks apply. An `accessory` mus
 Only a supported `capacity_ml` value of one to nine ASCII digits, with no leading zero, is eligible. The title needs a single number. Use a space before `ml` or `mL`. A space before `毫升` is optional. Signs, decimals, extra numbers and forms such as `ml/kg` go to review. The helper does no unit conversions. `observed` holds the matching number and unit or `null`. The output omits the original title.
 
 仅检查已被同款资料支持的 `capacity_ml`。标题中只能出现一个数字，英文单位前留空格，中文“毫升”前可不留。遇到负号、小数、多个数字、复合单位、资料冲突等情况，请对照原始标题和商品资料。脚本不换算单位，也无法判断否定语气、包装说明或译文是否准确。
+
+## One offer on one day
+
+Use `python3 scripts/offer.py examples/offer.json` for a separate, optional check of one offer. This command has its own input and exit codes. The earlier `check.py` examples are unchanged.
+
+The fictional JP standard pack on July 1 has a 450 mL cup. The lid comes with the CA pack, the gift offer or yesterday's pack. Which of these can the JP listing promise today?
+
+| Field | Result | Evidence |
+| --- | --- | --- |
+| `capacity_ml` | `keep` | SPEC-1 says 450. |
+| `lid_in_box` | `remove` | PACK-1 excludes the lid. PACK-2, PACK-3 and PACK-4 miss the market, offer and date respectively. |
+| `strap_in_box` | `hold` | BOX-1 and BOX-2 disagree. Request a corrected packing list before mentioning the strap. |
+
+Copy [the input](examples/offer.json) and change only `target.market` to `CA`. The lid now has support. The capacity and strap are both on hold because their records cover JP only.
+
+Use exactly three top-level keys.
+
+- `target` selects `sku`, `offer`, `market` and one `as_of` calendar date.
+- `claims` is a nonempty array of `id`, `field` and `value` objects. Each describes one part of the same draft. Use fields that include units, such as `capacity_ml`.
+- `records` is an array of approved facts with `id`, `sku`, `offer`, `market`, `start`, `end`, `field` and `value`. Label each row with a traceable source ID. Use the actual effective range, including both end dates. Supply only approved sources. If an approval or date is unknown, leave the claim out of the copy pending review. Do not invent dates to make a record apply.
+
+Use UTF-8 JSON. All leaf values must be nonempty printable strings without surrounding whitespace. Use `YYYY-MM-DD` for dates. IDs are unique within each array. Matching is exact, including case and units. The checker never converts quantities. Map values to a consistent vocabulary first.
+
+The result echoes `target`. The ordered `claims` include the claimed value, `verdict`, `reason`, matching row IDs in `evidence` and distinct `recorded` values. `excluded` lists records outside the selection and each mismatched dimension. Only exact fields count. Empty evidence or conflicting values mean `hold`, even if one value matches. One agreed value means `keep` for a match and `remove` otherwise. A newer start date alone gives no priority.
+
+Exit 0 means every supplied field matches. Exit 1 means at least one `hold` or `remove`. Exit 2 reports invalid input on standard error with no result. The script cannot authenticate records, interpret prose, check photos or approve a listing.
+
+### 同一货号，盒里也一样吗？
+
+在 Skill 目录运行 `python3 scripts/offer.py examples/offer.json`。示例用 7 月 1 日的日本标准装，容量可留，杯盖要删，两份挂带记录冲突。仅把 `target.market` 改成 `CA`，加拿大版本有杯盖，另外两项缺少当地证据，均应暂缓。
+
+每次只核一份报价。`target` 指定货号、套装、市场和日期，`claims` 列出要核的字段及值，`records` 只填已批准的对应记录。起止日都包含在内。所有值用字符串，大小写和单位必须一致。不能把图片、草稿或别款的装箱单当作当前记录。冲突时先移除整项承诺，等负责人核实。
+
+`evidence` 是实际用到的记录编号，`excluded` 解释哪些记录超出范围。退出码 0 只说明所列字段一致，1 表示需要删改或暂缓，2 表示输入有误。文案和图片仍需人工复核。

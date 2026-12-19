@@ -1,0 +1,97 @@
+{
+  "target": {
+    "sku": "MUG-12",
+    "offer": "standard",
+    "market": "JP",
+    "as_of": "2026-07-01"
+  },
+  "claims": [
+    {
+      "id": "size",
+      "field": "capacity_ml",
+      "value": "450"
+    },
+    {
+      "id": "lid",
+      "field": "lid_in_box",
+      "value": "included"
+    },
+    {
+      "id": "strap",
+      "field": "strap_in_box",
+      "value": "included"
+    }
+  ],
+  "records": [
+    {
+      "id": "SPEC-1",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "JP",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "capacity_ml",
+      "value": "450"
+    },
+    {
+      "id": "PACK-1",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "JP",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "lid_in_box",
+      "value": "excluded"
+    },
+    {
+      "id": "PACK-2",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "CA",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "lid_in_box",
+      "value": "included"
+    },
+    {
+      "id": "PACK-3",
+      "sku": "MUG-12",
+      "offer": "gift",
+      "market": "JP",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "lid_in_box",
+      "value": "included"
+    },
+    {
+      "id": "PACK-4",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "JP",
+      "start": "2026-01-01",
+      "end": "2026-06-30",
+      "field": "lid_in_box",
+      "value": "included"
+    },
+    {
+      "id": "BOX-1",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "JP",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "strap_in_box",
+      "value": "included"
+    },
+    {
+      "id": "BOX-2",
+      "sku": "MUG-12",
+      "offer": "standard",
+      "market": "JP",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "field": "strap_in_box",
+      "value": "excluded"
+    }
+  ]
+}

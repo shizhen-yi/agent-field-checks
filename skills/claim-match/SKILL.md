@@ -1,8 +1,8 @@
 ---
 name: claim-match
-description: Check product claims against exact SKU facts and human image annotations before publishing.
+description: Check product claims against exact SKU facts, dated offers and human image annotations before publishing.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Claim Match
@@ -39,3 +39,15 @@ Read `wording_review` alongside the structured decision. Review the original phr
 每条卖点只绑定一个 SKU。先核对结构化参数，再核对同款图片的人工标注。带盖、包装内含配件等说法缺少同款证据时只能 `review`，串用另一款参数或明确写错时为 `reject`。脚本不识别像素，也不替人判断译文或安全性能。
 
 容量字段和标题用词要分别检查。加 `--review-copy` 后，逐条查看 `wording_review`。即使结果是 `surface_match`，也只能说明容量字面一致。
+
+## Does this offer include the lid?
+
+Use [dated records](format.md#one-offer-on-one-day) when bundle, market or date matters. Run once per selected offer. Ask which offer and day the copy covers if unclear. Verify approval before including any source. If approval is unclear, hold the affected field for an editor. Never combine facts across selections or treat a photo as a packing list.
+
+```sh
+python3 scripts/offer.py examples/offer.json
+```
+
+The sample exits 1 on purpose. Keep the capacity, remove the lid claim and hold the strap claim for conflicting records. Cite the matching IDs. For a held field, leave all proposed values out of the draft until the editor resolves it. Check the actual text and images separately. Exit 0 covers only the supplied fields. Invalid input exits 2.
+
+先人工确认来源已获批准。审批状态不清的字段暂缓，脚本无法核实审批。套装、市场或日期变了，逐项重查。示例退出码为 1，容量保留，杯盖删掉，挂带等装箱单冲突解决后再写。

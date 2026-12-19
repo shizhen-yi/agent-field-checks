@@ -43,6 +43,14 @@ python3 skills/claim-match/scripts/check.py --review-copy skills/claim-match/exa
 
 [这版标题能上架吗？](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/zh.html) 三款水瓶，分别核对材质、部件和装箱单。选完标题可以下载拆好的字段，在本地重跑。
 
+**同一货号，昨天带盖，今天还送吗？** [按套装、市场和日期查七条记录](skills/claim-match/format.md#one-offer-on-one-day)。请先确认每条来源已经批准。脚本无法核实审批状态，编号里写着“草稿”也会参与比对。保留 450 毫升，删掉“含杯盖”，挂带等两份装箱单核清后再写。
+
+```sh
+python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.json
+```
+
+示例退出码为 1。`evidence` 列出依据，`excluded` 说明其他记录为何不适用。要逐句审稿，可另用我贡献给 Agentic Awesome Skills 的 [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md)。
+
 **[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
 **桥面镜头换了，配乐署名也该删吗？** 水面特写还在用同一首曲子。对照两版采用记录，旧画面署名撤下，音乐署名保留。新来源待核时先交给编辑，脚本不裁定授权。

@@ -43,6 +43,14 @@ Look under `wording_review`. For each language, the wrong unit and the minus sig
 
 [Would you publish this rewrite?](https://shizhen-yi.github.io/shizhen-yi/field-checks/copy-review/) Pick the stronger title for each of three bottles, then download the prepared inputs to reproduce the field checks.
 
+**Same SKU, different box.** [Does the lid ship with today's order?](skills/claim-match/format.md#one-offer-on-one-day) Check one bundle, market and date against seven records. Supply only approved facts. The script cannot verify approval, even if a record ID says “draft”. Keep 450 mL, drop the lid and hold the strap until two packing lists agree.
+
+```sh
+python3 skills/claim-match/scripts/offer.py skills/claim-match/examples/offer.json
+```
+
+Expect exit 1. Look at `evidence` and `excluded`. For a free-form draft, see the separate [SKU Claim Review](https://github.com/sickn33/agentic-awesome-skills/blob/6a1a33247b4915ee3dee12beba648536c99e4ea4/skills/sku-claim-review/SKILL.md) I contributed to Agentic Awesome Skills.
+
 **[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
 **Replace the bridge shot. Does the score still need a credit?** The close-up still uses the score. Compare selected versions, then keep the shared line and retire the old still. An unreviewed source takes priority over a clean diff. The handoff tracks evidence for an editor and makes no rights determination.
