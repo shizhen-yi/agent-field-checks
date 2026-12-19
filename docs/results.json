@@ -399,5 +399,1056 @@
       ],
       "superseded": []
     }
+  },
+  "signal-panel": {
+    "demo": {
+      "decision": "recovery_required",
+      "events": [
+        {
+          "seq": 1,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "at": 100,
+          "kind": "press_start",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": true,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": 1000,
+          "kind": "heartbeat_timeout",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "heartbeat timeout; slot marked offline",
+          "snapshot": {
+            "AG00": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "at": 1100,
+          "kind": "reconnect",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "connection restored, no automatic resend",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "at": 1200,
+          "kind": "touch_read",
+          "slot": "AG01",
+          "accepted": true,
+          "reason": "touch read failed; held action canceled",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": false,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "at": 1300,
+          "kind": "redraw",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "state redrawn from replayed evidence",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 1
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": false,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 7,
+          "at": 1400,
+          "kind": "confirm",
+          "slot": "AG00",
+          "accepted": false,
+          "reason": "confirmation rejected: no matching active action",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 1
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": false,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        }
+      ],
+      "final": {
+        "AG00": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 1
+        },
+        "AG01": {
+          "online": false,
+          "touch_ok": false,
+          "held": false,
+          "redraws": 0
+        },
+        "AG02": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG03": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG04": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG05": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        }
+      },
+      "evidence": {
+        "issues": [
+          {
+            "slot": "AG00",
+            "type": "heartbeat_timeout",
+            "at": 1000
+          },
+          {
+            "slot": "AG00",
+            "type": "reconnect",
+            "at": 1100
+          },
+          {
+            "slot": "AG01",
+            "type": "touch_read_failed",
+            "at": 1200
+          }
+        ],
+        "expired_confirmations": [],
+        "rejected_operation": true,
+        "no_auto_resend": true,
+        "simulated_only": true,
+        "hardware_connected": false
+      }
+    },
+    "ready": {
+      "decision": "ready",
+      "events": [
+        {
+          "seq": 1,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG01",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG02",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 4,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG03",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 5,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG04",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 6,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG05",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 7,
+          "at": 100,
+          "kind": "redraw",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "state redrawn from replayed evidence",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 1
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 8,
+          "at": 200,
+          "kind": "press_start",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": true,
+              "redraws": 1
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "at": 300,
+          "kind": "confirm",
+          "slot": "AG00",
+          "accepted": true,
+          "reason": "confirmation accepted in simulation",
+          "snapshot": {
+            "AG00": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 1
+            },
+            "AG01": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        }
+      ],
+      "final": {
+        "AG00": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 1
+        },
+        "AG01": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG02": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG03": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG04": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG05": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        }
+      },
+      "evidence": {
+        "issues": [],
+        "expired_confirmations": [],
+        "rejected_operation": false,
+        "no_auto_resend": true,
+        "simulated_only": true,
+        "hardware_connected": false
+      }
+    },
+    "other": {
+      "decision": "confirmation_expired",
+      "events": [
+        {
+          "seq": 1,
+          "at": 0,
+          "kind": "heartbeat",
+          "slot": "AG02",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 2,
+          "at": 100,
+          "kind": "press_start",
+          "slot": "AG02",
+          "accepted": true,
+          "reason": "",
+          "snapshot": {
+            "AG00": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": true,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": 201,
+          "kind": "confirm",
+          "slot": "AG02",
+          "accepted": false,
+          "reason": "confirmation rejected: action expired; not resent",
+          "snapshot": {
+            "AG00": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG01": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG02": {
+              "online": true,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG03": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG04": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            },
+            "AG05": {
+              "online": false,
+              "touch_ok": true,
+              "held": false,
+              "redraws": 0
+            }
+          }
+        }
+      ],
+      "final": {
+        "AG00": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG01": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG02": {
+          "online": true,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG03": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG04": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        },
+        "AG05": {
+          "online": false,
+          "touch_ok": true,
+          "held": false,
+          "redraws": 0
+        }
+      },
+      "evidence": {
+        "issues": [],
+        "expired_confirmations": [
+          {
+            "slot": "AG02",
+            "press_id": "hold-2",
+            "at": 201
+          }
+        ],
+        "rejected_operation": true,
+        "no_auto_resend": true,
+        "simulated_only": true,
+        "hardware_connected": false
+      }
+    }
   }
 }

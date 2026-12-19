@@ -1,0 +1,77 @@
+{
+  "timeout_ms": 1000,
+  "slots": [
+    {
+      "id": "AG00",
+      "label": "Agent AG00"
+    },
+    {
+      "id": "AG01",
+      "label": "Agent AG01"
+    },
+    {
+      "id": "AG02",
+      "label": "Agent AG02"
+    },
+    {
+      "id": "AG03",
+      "label": "Agent AG03"
+    },
+    {
+      "id": "AG04",
+      "label": "Agent AG04"
+    },
+    {
+      "id": "AG05",
+      "label": "Agent AG05"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "heartbeat",
+      "slot": "AG00",
+      "at": 0
+    },
+    {
+      "seq": 2,
+      "kind": "press_start",
+      "slot": "AG00",
+      "at": 100,
+      "press_id": "hold-1",
+      "expires_at": 2000
+    },
+    {
+      "seq": 3,
+      "kind": "heartbeat_timeout",
+      "slot": "AG00",
+      "at": 1000
+    },
+    {
+      "seq": 4,
+      "kind": "reconnect",
+      "slot": "AG00",
+      "at": 1100
+    },
+    {
+      "seq": 5,
+      "kind": "touch_read",
+      "slot": "AG01",
+      "at": 1200,
+      "ok": false
+    },
+    {
+      "seq": 6,
+      "kind": "redraw",
+      "slot": "AG00",
+      "at": 1300
+    },
+    {
+      "seq": 7,
+      "kind": "confirm",
+      "slot": "AG00",
+      "at": 1400,
+      "press_id": "hold-1"
+    }
+  ]
+}

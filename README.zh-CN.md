@@ -32,6 +32,10 @@ python3 scripts/check.py examples/ready.json
 
 **人人都说喜欢，后来有几个人真的用了？** 试验前先写下样本下限、使用率、费用上限和可容忍的未决比例。同一个人的新记录可以替换旧记录。先核对分母，再判断要不要继续小范围试点。
 
+**[端侧状态回放](skills/signal-panel/SKILL.md)** · [输入格式](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
+
+**连接恢复了，断线前按下的确认还有效吗？** 逐步回放六个状态位，观察触摸读取失败和连接变化如何影响确认。这里是独立的软件模拟，未连接开发板、固件或无线电，也不会指挥真实的 Agent。
+
 ## 单独使用一个 Skill
 
 下载一个 ZIP，按[校验清单](packages/SHA256SUMS.txt)核对 SHA-256。解压到以该 Skill 命名的空文件夹，确保顶层能看到 `SKILL.md`。可直接阅读操作说明，也可让兼容的宿主载入该目录。不同宿主的发现方式可能不同。

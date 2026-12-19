@@ -1,0 +1,88 @@
+{
+  "timeout_ms": 1000,
+  "slots": [
+    {
+      "id": "AG00",
+      "label": "Agent AG00"
+    },
+    {
+      "id": "AG01",
+      "label": "Agent AG01"
+    },
+    {
+      "id": "AG02",
+      "label": "Agent AG02"
+    },
+    {
+      "id": "AG03",
+      "label": "Agent AG03"
+    },
+    {
+      "id": "AG04",
+      "label": "Agent AG04"
+    },
+    {
+      "id": "AG05",
+      "label": "Agent AG05"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "heartbeat",
+      "slot": "AG00",
+      "at": 0
+    },
+    {
+      "seq": 2,
+      "kind": "heartbeat",
+      "slot": "AG01",
+      "at": 0
+    },
+    {
+      "seq": 3,
+      "kind": "heartbeat",
+      "slot": "AG02",
+      "at": 0
+    },
+    {
+      "seq": 4,
+      "kind": "heartbeat",
+      "slot": "AG03",
+      "at": 0
+    },
+    {
+      "seq": 5,
+      "kind": "heartbeat",
+      "slot": "AG04",
+      "at": 0
+    },
+    {
+      "seq": 6,
+      "kind": "heartbeat",
+      "slot": "AG05",
+      "at": 0
+    },
+    {
+      "seq": 7,
+      "kind": "redraw",
+      "slot": "AG00",
+      "at": 100
+    },
+    {
+      "seq": 8,
+      "kind": "press_start",
+      "slot": "AG00",
+      "at": 200,
+      "press_id": "ready-hold",
+      "expires_at": 1000
+    },
+    {
+      "seq": 9,
+      "kind": "confirm",
+      "slot": "AG00",
+      "at": 300,
+      "press_id": "ready-hold"
+    }
+  ]
+}

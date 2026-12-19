@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signal Panel"
+  short_description: "Replay six Agent status slots safely"
+  default_prompt: "Use $signal-panel to replay a six-slot Agent event log and inspect recovery evidence."
