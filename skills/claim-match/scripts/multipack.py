@@ -107,19 +107,64 @@ def report_csv(report):
     return output.getvalue()
 
 
+QUESTIONS = {
+    "source": "Which source record supports this offer?",
+    "kind": "Are all products identical?",
+    "packs": "How many manufacturer sale units does the shop offer together?",
+    "bottles_per_pack": "How many bottles are in one manufacturer sale unit?",
+    "ml_per_bottle": "How many mL does each bottle hold?",
+}
+FOLLOW_UP = COLUMNS[:7]
+
+
+def question(row):
+    """Ask about the source alone. A draft blank is a different task."""
+    _, reason = derive(row)
+    if reason == "compared":
+        return None
+    if reason == "mixed_products":
+        ask = "Can you supply a separate record for each product?"
+    elif reason == "source_total_conflict":
+        ask = "Which total or factor needs correction on the source record?"
+    else:
+        ask = " ".join(text for key, text in QUESTIONS.items()
+                       if row[key] in ("", None))
+    return [row[key] for key in FOLLOW_UP] + [reason, ask]
+
+
+def follow_up_csv(rows):
+    """Preserve entered source cells, never draft values or implied quantities."""
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(FOLLOW_UP + ("reason", "ask"))
+    count = 0
+    for row in rows:
+        item = question(row)
+        if item:
+            writer.writerow(item)
+            count += 1
+    return output.getvalue(), count
+
+
 def main(args):
-    csv_mode = len(args) == 2 and args[0] == "--report"
-    if not csv_mode and len(args) != 1:
-        print("usage: multipack.py [--report] INPUT.csv", file=sys.stderr)
+    mode = args[0] if len(args) == 2 else None
+    if len(args) != 1 and mode not in ("--report", "--follow-up"):
+        print("usage: multipack.py [--report | --follow-up] INPUT.csv", file=sys.stderr)
         return 2
     try:
-        report = check(read_rows(args[-1]))
+        rows = read_rows(args[-1])
     except (ValueError, OSError, csv.Error):
         print("Invalid worksheet. Check the header, IDs, row widths and quantities.", file=sys.stderr)
         return 2
-    body = report_csv(report) if csv_mode else json.dumps(report, indent=2) + "\n"
+    if mode == "--follow-up":
+        body, count = follow_up_csv(rows)
+        status = int(count > 0)
+    else:
+        report = check(rows)
+        body = report_csv(report) if mode == "--report" else json.dumps(report, indent=2) + "\n"
+        status = int(report["decision"] != "ready")
     sys.stdout.buffer.write(body.encode("utf-8"))
-    return int(report["decision"] != "ready")
+    return status
 
 
 if __name__ == "__main__":

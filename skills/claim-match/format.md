@@ -137,3 +137,18 @@ IDs begin with an ASCII letter or digit and may include ASCII letters, digits, p
 每行记录一个销售规格。`packs` 是店家组合的厂家销售单元数量，`bottles_per_pack` 是每个单元的瓶数，`ml_per_bottle` 是每瓶毫升数。销售总量为三者相乘。厂家双瓶装单独出售时，`packs` 为 1，表中把明确省略的组合属性写成 `omit`。商家把两盒双瓶装放在一起出售时，共 4 瓶，组合数为 2。`omit` 仅供本地表格表示省略，不能作为商品数据字段上传。
 
 同一文件只放同一时间和市场下的有效规格。资料缺失、组合混杂、资料总毫升数矛盾时整行暂缓。资料齐全但文案缺一项时，单独暂缓该项。请在表格软件中按文本导入编号。报告包含商品及资料编号，分享前请检查隐私。
+
+### Source questions
+
+```sh
+python3 scripts/multipack.py --follow-up examples/multipack.csv > questions.csv
+```
+
+Choose a fresh output path. The sample exits 1 and writes one question about HOLD. The source states two bottles per unit, 250 mL each and 1000 mL total. Ask how many manufacturer sale units the shop combines. Even if the draft already contains a count, leave that source field blank until someone verifies it.
+
+- The CSV repeats the first seven input columns through `source_total_ml`, then adds `reason` and `ask`. It preserves unverified entries verbatim as field values, including incompatible totals. It never copies a draft column or computes a replacement.
+- `missing_evidence` asks about missing required source fields. The independent total is optional. `mixed_products` asks for separate records first. `source_total_conflict` asks the reviewer to reconcile the breakdown with the stated total. Recheck after each correction.
+- Only rows held for source evidence appear. Draft-only omissions and mismatches still appear in the full review. The questions file is for people to read. Make changes in the original worksheet.
+- In this mode exit 0 means header only, 1 means at least one question row, and 2 means invalid input with no CSV. Never use this mode as a publication check. The original JSON and `--report` commands keep their existing decision rules.
+
+**中文**　前七列保留原工作表的资料和编号，后两列给出原因和英文问题。缺少必填资料时只问缺项，混装时先分款，总量冲突时请供货方核对。不要从草稿或总量补数。此模式返回 0 仅说明没有资料问题，仍需核对上架草稿。

@@ -6,6 +6,8 @@ Five independent Agent Skills for checking the evidence behind a decision. Each 
 
 **[All 16 pairs right. Where did 180 mL go?](https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html)** A model lost two bottle sizes. Its final checks still matched all 128 field labels. Compare the two recorded runs, then [try the same task with your own model](eval/packaging/README.md).
 
+**[What would you ask the supplier?](https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html?case=hold)** The sheet says 250 mL per bottle and two bottles per unit. The unit count is blank. Save the source questions to pass on the entered numbers without copying a guess from the listing. [See what happened on 24 new extraction cases.](eval/retention/README.md)
+
 From the repository root, run all 15 cases and compare the decisions side by side.
 
 ```sh

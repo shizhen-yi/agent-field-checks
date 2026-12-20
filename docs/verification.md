@@ -48,3 +48,9 @@ The [six-row worksheet](../skills/claim-match/examples/multipack.csv) separates 
 [Run the 32 cases](../eval/packaging/README.md) separately from the 15 original examples. The [tests](../tests/test_packaging_eval.py) check the fixed answer key against the Claim Match worksheet, enforce complete submissions and replay the two recorded responses. Two of the sixteen pairs keep all four labels unchanged. Scoring the supplied facts separately exposes details lost on rows that still receive the correct verdict.
 
 The original command-line checks above operate on structured data. This separate exercise includes one direct-label run and one extraction run on fictional English text. No live shop, real orders or automatic Skill activation were tested.
+
+## Did the source survive the handoff?
+
+[Two extraction prompts](../eval/retention/README.md) tied on 24 new notes. Both kept all 52 stated quantities. This trial did not establish a prompt improvement. [Regression tests](../tests/test_retention.py) deliberately remove an entered size, invent one and replace another without changing the downstream verdicts.
+
+[Source questions](../skills/claim-match/format.md#source-questions) address a different loss. Once a reviewer has entered a number, the questions file keeps it even when all four targets are held. The [CLI tests](../tests/test_follow_up.py) check partial records, conflicting totals, mixed products, separation from draft-only errors and invalid inputs. A checker cannot recover facts never entered.

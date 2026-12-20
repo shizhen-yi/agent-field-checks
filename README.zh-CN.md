@@ -6,6 +6,8 @@
 
 **[16 对题全答对，怎么还漏了 180 毫升？](https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html?lang=zh)** AI 提取时漏掉两个单瓶容量，最终 128 个字段判断仍与参考相符。切换两次原始结果，或[用自己的模型复测](eval/packaging/README.md#中文复核)。
 
+**[还要问供货方什么？](https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html?case=hold&lang=zh)** 每瓶 250 毫升，每个原装单元两瓶，店家合售几件却没写。点「保存追问清单」，把已填资料和问题一起交给同事，草稿里的猜测留在本地。[查看 24 道新题的提取对照](eval/retention/README.md)。
+
 下载仓库后，在根目录运行这条命令，对照五种场景下的 15 个结论。
 
 ```sh

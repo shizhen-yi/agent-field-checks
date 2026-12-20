@@ -2,7 +2,7 @@
 name: claim-match
 description: Check product claims against exact SKU facts, dated offers, accessory counts, bottle sizes, retailer multipacks and human image annotations before publishing.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Claim Match
@@ -68,7 +68,7 @@ Read every result, including `review` rows inside a rejected claim. Resolve inco
 
 ## Who put the bottles together?
 
-If a reviewer has a worksheet of identical bottled products, ask for one offer per SKU. Confirm the date, market and pack configuration against the source before using it. Use [the CSV template](examples/multipack.csv) and [field definitions](format.md#bottle-worksheet). Keep a blank for unknown evidence. Enter `omit` only if you have verified that the draft leaves out the multipack field.
+If a reviewer has a worksheet of identical bottled products, ask for one offer per SKU. Confirm the date, market and pack configuration against the source before using it. Use [the CSV template](examples/multipack.csv) and [field definitions](format.md#bottle-worksheet). Read each source field independently. Preserve stated bottle sizes and totals even if the grouping is unknown. Never derive a missing source value by division. Keep a blank for unknown evidence. Enter `omit` only if you have verified that the draft leaves out the multipack field.
 
 ```sh
 python3 scripts/multipack.py examples/multipack.csv
@@ -78,3 +78,9 @@ python3 scripts/multipack.py --report examples/multipack.csv
 Read each field. Show SKU, evidence ID, listed value and expected value. Preserve supported fields. Flag a mismatch for correction and ask for missing evidence on review rows. Never invent the retailer grouping from a total volume. The demo exits 1 intentionally. Review the wording and applicable channel requirements before publication.
 
 **中文**　同样是一升，可能是一瓶、厂家两瓶装或店家组合的两瓶。先核实同一款、同一市场、同一时间下的包装资料。按资料编号逐项列出原值、核对值和结果，不从总量倒推商家组合数。只在已确认文案省略该字段时写 `omit`。空白表示未知。仅作字段复核，不直接发布。
+
+### Send a source question
+
+Run `python3 scripts/multipack.py --follow-up examples/multipack.csv` to list rows held for source evidence. Use a new output file for the [questions CSV](format.md#source-questions). It keeps entered source fields and omits every draft field. Read the SKU and source ID back to the reviewer. Ask only the outstanding questions. If a value was never entered, verify it against the original document. After receiving evidence, update the original worksheet and rerun the full check. An empty queue does not approve the draft. Check identifiers before sharing.
+
+**中文**　先逐栏抄录明确写出的数值。即使不知道怎么分组，也要保留资料上已有的单瓶容量和总量。用 `--follow-up` 生成追问清单，只交接资料有疑问的行。分享前确认编号可公开。收到答复后回填原工作表，重新做完整核对。清单为空也可能有草稿错误。
