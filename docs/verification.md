@@ -34,3 +34,7 @@ The simulator advances every slot on each event, even when a different slot gene
 ## One more reply
 
 [Idea Gate tests](../tests/test_idea_explanation.py) check that the cost, sample and uncertainty gates still apply to both hypothetical endings. The four-person exercise starts at 2/3. A late reply can change the result to 3/4 or 2/4. The examples are alternatives. No observed data are updated. A separate boundary check retains a one-billionth overrun when the total crosses one trillion. The original 15 example outputs are unchanged.
+
+## Cut Credits
+
+[Credit review tests](../tests/test_credit_review.py) cover active and inactive placeholders, a missing baseline, removed lines, exact duplicate pairs, first use, escaped HTML and blocked text output. Run `python3 -m unittest discover -s tests -p 'test_credit*.py'`. The three additional [cue examples](../skills/cut-credits/format.md#review-a-cut) are separate from the original comparison set.

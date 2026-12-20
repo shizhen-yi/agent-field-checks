@@ -12,6 +12,8 @@ python3 tools/compare.py
 
 [Can one more reply change a pilot decision?](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html) Try the 30-second example in your browser.
 
+[Cut the opening music](https://shizhen-yi.github.io/shizhen-yi/field-checks/cues.html) · Follow the credit into the last shot and save a printable review.
+
 ## Try one Skill in Codex
 
 In a fresh project, use a POSIX shell with Node.js, Git and Python 3.9+. The first command downloads Idea Gate and creates `skills-lock.json`. Review the files before running the check. An existing Skill with the same name may be overwritten.
@@ -87,7 +89,15 @@ I tested both commands on macOS arm64 with GitHub CLI 2.108.0. Use the explicit 
 
 **[Cut Credits](skills/cut-credits/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=cut-credits) · [Input](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
-**Replace the bridge shot. Does the score still need a credit?** The close-up still uses the score. Compare selected versions, then keep the shared line and retire the old still. An unreviewed source takes priority over a clean diff. The handoff tracks evidence for an editor and makes no rights determination.
+**You cut the opening music. Can you drop the composer?** The same track still plays over the closing shot. [Try three versions of Night Bus](https://shizhen-yi.github.io/shizhen-yi/field-checks/cues.html). Catch a checked box with a missing source, then remove the last cue.
+
+```sh
+python3 skills/cut-credits/scripts/check.py --explain skills/cut-credits/examples/cue-hold.json
+python3 skills/cut-credits/scripts/check.py --review skills/cut-credits/examples/cue-keep.json > review.html
+python3 skills/cut-credits/scripts/check.py --credits skills/cut-credits/examples/cue-keep.json
+```
+
+Use a fresh path for the printable review. The last command prints a draft you can paste into a title editor. A pending source holds the entire text export.
 
 **[Idea Gate](skills/idea-gate/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=idea-gate) · [Input](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 

@@ -1,0 +1,45 @@
+:root{--ink:#2c2823;--sub:#665e52;--red:#932f16;--blue:#234569;--hair:#cabca8;--paper:#faf6ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+main{max-width:940px;margin:auto;padding:24px 32px 40px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding:0 0 12px;font:700 18px/1.4 Georgia,serif}
+h1{font:normal 48px/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 24px}
+h2,p{margin:0}
+.status{color:var(--blue);border-block:1px solid currentColor;padding:11px 14px;background:#e8eced;margin:18px 0}
+.status h2{font:700 15px/1.5 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+.status p{margin-top:3px;font-size:15px}
+.hold{background:#fbe6d6;color:var(--red)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;border-bottom:2px solid var(--ink);font-variant-numeric:tabular-nums}
+th,td{padding:14px 8px;text-align:left;vertical-align:top}
+thead th{color:var(--sub);font:600 13px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em;padding-block:7px}
+th:first-child{width:44%;padding-left:0}
+th:last-child,td:last-child{text-align:right;padding-right:0;width:15%}
+tbody tr{border-top:1px solid var(--hair)}
+tbody td{font:500 15px/1.5 ui-monospace,monospace}
+tbody th{font-weight:650}
+tbody th small{display:block;color:var(--sub);font-size:14px;font-weight:400}
+td:last-child{color:var(--blue);font-weight:700}
+.removed td:last-child{color:var(--red)}
+.removed th>bdi{text-decoration:line-through;text-decoration-thickness:1px}
+td bdi{display:inline-block;max-width:100%}
+.note{font-size:14px;color:var(--sub);margin:14px 0}
+@media(max-width:620px){
+ main{padding:16px}
+ h1{font-size:35px}
+ th,td{padding:11px 4px}
+ thead th,tbody td{font-size:12px;letter-spacing:0}
+ tbody th,.status p{font-size:14px}
+ tbody th small{font-size:12px}
+ th:first-child{width:39%}
+ td:last-child,th:last-child{width:20%}
+ .status{padding:10px}
+}
+@media print{
+ body{background:white}
+ main{padding:0;max-width:none}
+ h1{font-size:26pt;margin:10pt 0}
+ tr,.status{break-inside:avoid}
+ thead{display:table-header-group}
+ .status{background:white}
+ .no-print{display:none}
+}

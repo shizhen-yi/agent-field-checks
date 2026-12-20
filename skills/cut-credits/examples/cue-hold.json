@@ -1,0 +1,87 @@
+{
+  "assets": [
+    {
+      "id": "cue_open",
+      "label": "Opening cue",
+      "source": "Lantern Recordings",
+      "credit": "Night Bus / June Vale",
+      "reviewed": true
+    },
+    {
+      "id": "cue_tail",
+      "label": "Closing cue",
+      "source": "Lantern Recordings",
+      "credit": "Night Bus / June Vale",
+      "reviewed": true
+    },
+    {
+      "id": "photo",
+      "label": "Bus stop photograph",
+      "source": "source pending",
+      "credit": "Last Stop / Ira Bell",
+      "reviewed": true
+    },
+    {
+      "id": "field",
+      "label": "Station ambience",
+      "source": "Field unit",
+      "credit": "Station sound / Jo Reed",
+      "reviewed": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "title": "Departure",
+      "versions": [
+        {
+          "id": "S01a",
+          "file": "S01a.mov",
+          "assets": [
+            "cue_open"
+          ],
+          "revision": 1
+        },
+        {
+          "id": "S01b",
+          "file": "S01b.mov",
+          "assets": [
+            "photo"
+          ],
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Last stop",
+      "versions": [
+        {
+          "id": "S02a",
+          "file": "S02a.mov",
+          "assets": [
+            "cue_tail",
+            "field"
+          ],
+          "revision": 1
+        },
+        {
+          "id": "S02b",
+          "file": "S02b.mov",
+          "assets": [
+            "field"
+          ],
+          "revision": 2
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "S01": "S01a",
+    "S02": "S02a"
+  },
+  "selected": {
+    "S01": "S01b",
+    "S02": "S02a"
+  }
+}

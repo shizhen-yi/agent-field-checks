@@ -12,6 +12,8 @@ python3 tools/compare.py
 
 [最后一条回复能改变试点决定吗？](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html?lang=zh) 打开浏览器就能试。
 
+[试着删掉片头配乐](https://shizhen-yi.github.io/shizhen-yi/field-checks/cues.html?lang=zh) · 追查片尾署名，保存可打印的核对页。
+
 ## 在 Codex 项目里试一个 Skill
 
 准备好 Node.js、Git 和 Python 3.9+，在空项目中使用兼容 POSIX 的终端。第一条命令会联网下载创意去留并创建 `skills-lock.json`，同名 Skill 可能被覆盖。检查文件后再运行第二条。
@@ -87,7 +89,15 @@ gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v2
 
 **[换镜与署名](skills/cut-credits/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=cut-credits) · [输入格式](skills/cut-credits/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/cut-credits.zip)
 
-**桥面镜头换了，配乐署名也该删吗？** 水面特写还在用同一首曲子。对照两版采用记录，旧画面署名撤下，音乐署名保留。新来源待核时先交给编辑，脚本不裁定授权。
+**片头删了配乐，片尾还要给作曲人署名吗？** 片尾仍在用同一首曲子。试试[三份剪辑记录](https://shizhen-yi.github.io/shizhen-yi/field-checks/cues.html?lang=zh)，先找出勾选了复核却没写来源的照片，再看最后一处音乐引用消失时谁能从名单上撤下。
+
+```sh
+python3 skills/cut-credits/scripts/check.py --explain skills/cut-credits/examples/cue-hold.json
+python3 skills/cut-credits/scripts/check.py --review-zh skills/cut-credits/examples/cue-keep.json > review-zh.html
+python3 skills/cut-credits/scripts/check.py --credits skills/cut-credits/examples/cue-keep.json
+```
+
+第二条命令请写到新文件。核对页可打印。第三条输出可粘贴的署名草稿。来源待核时，文字模式会暂停，不输出残缺名单。
 
 **[创意去留](skills/idea-gate/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate) · [输入格式](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 
