@@ -63,6 +63,14 @@ python3 skills/claim-match/scripts/pack.py skills/claim-match/examples/pack.json
 
 前两条 `ready`，每支两个笔头，每包一个袋子。调色盘只在组合装里，共用标题应删掉这项，结果为 `reject`，退出码 1。
 
+**[同样一升，谁把两瓶装在一起？](https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html?lang=zh)** 厂家双瓶装和店家搭售的两瓶都是一升，店家组合数却不同。试改六款商品，保存工作表，再离线复核。
+
+```sh
+python3 skills/claim-match/scripts/multipack.py --report skills/claim-match/examples/multipack.csv
+```
+
+示例退出码为 1。比较 `TWIN` 与 `PAIR`，两款都是两瓶各 500 毫升，只有店家组合的两瓶才填 2。[字段说明及适用范围](skills/claim-match/format.md#bottle-worksheet)。
+
 ### SKU Claim Review
 
 [两款共用标题怎么写](docs/sku-review.md#中文) · 从每包 10 个替换笔头，算到每支笔配 2 个。附可复制的逐款核对步骤。

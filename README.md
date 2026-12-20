@@ -63,6 +63,14 @@ python3 skills/claim-match/scripts/pack.py skills/claim-match/examples/pack.json
 
 Two tips per pen and one pouch per pack each return `ready`. The palette belongs only to the Set, so the shared claim returns `reject` and the command exits 1.
 
+**[Who put the bottles together?](https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html)** A factory twin-pack and two singles sold together can both hold one litre. The seller’s grouping count changes. Edit six offers, save the CSV and rerun it offline.
+
+```sh
+python3 skills/claim-match/scripts/multipack.py --report skills/claim-match/examples/multipack.csv
+```
+
+Expect exit 1. Check `TWIN` against `PAIR`. Both have two 500 mL bottles. Only the shop-created pair gets a retailer count of two. [Read the field definitions and limits](skills/claim-match/format.md#bottle-worksheet).
+
 ### SKU Claim Review
 
 [One title for two packs](docs/sku-review.md) · Turn ten spare tips in a five-pen pack into a precise promise per pen. Includes an optional review prompt.

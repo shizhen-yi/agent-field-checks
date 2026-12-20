@@ -1,0 +1,7 @@
+sku,source,kind,packs,bottles_per_pack,ml_per_bottle,source_total_ml,listed_bottles,listed_each_ml,listed_total_ml,multipack
+SINGLE,Sheet-01,uniform,1,1,1000,1000,1,1000,1000,omit
+TWIN,Sheet-02,uniform,1,2,500,1000,2,500,1000,2
+PAIR,Sheet-03,uniform,2,1,500,1000,2,500,1000,2
+CASE,Sheet-04,uniform,2,2,250,1000,4,250,1000,4
+SWAP,Sheet-02,uniform,1,2,500,1000,1,1000,1000,omit
+HOLD,Sheet-05,uniform,,2,250,1000,4,250,1000,2

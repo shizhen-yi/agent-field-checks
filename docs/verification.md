@@ -38,3 +38,7 @@ The simulator advances every slot on each event, even when a different slot gene
 ## Cut Credits
 
 [Credit review tests](../tests/test_credit_review.py) cover active and inactive placeholders, a missing baseline, removed lines, exact duplicate pairs, first use, escaped HTML and blocked text output. Run `python3 -m unittest discover -s tests -p 'test_credit*.py'`. The three additional [cue examples](../skills/cut-credits/format.md#review-a-cut) are separate from the original comparison set.
+
+## Same litre, different packaging
+
+The [six-row worksheet](../skills/claim-match/examples/multipack.csv) separates bottle count, individual volume, total volume and the retailer's grouping. Run [the tests](../tests/test_multipack.py) with `python3 -m unittest discover -s tests -p 'test_multipack.py'`. The workbook expects two matching rows, three with a contradiction and one held for missing evidence. A changed field can fail even when the total still matches. The cases are synthetic. These checks do not measure adoption or validate a real store.

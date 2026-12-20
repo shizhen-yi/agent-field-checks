@@ -96,3 +96,44 @@ Exit 0 means ready for editorial review, 1 means review or reject, and 2 means a
 把组合装的笔头改为 9，总件数改为 16，第一项变成 `reject`。如果总件数仍是 17，清单内部矛盾，这款会进入 `review`。如果供应商只统计笔的支数，不应把这个数字填入 `total`。
 
 逐项核对所有规格。`unit` 按单件相乘，`pack` 按整包比较。只在清单明确完整时将 `complete` 设为 `true`。照片里出现适配器，完整清单明确列完全部随附物却没有它，可按零处理。清单不完整又没列明时，只能标为未知。
+
+## Bottle worksheet
+
+[Download the worked CSV](examples/multipack.csv) · [Edit it in your browser](https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html)
+
+The worksheet models a narrow case from [Google Merchant Center's multipack guidance](https://support.google.com/merchants/answer/6324488?hl=en). Count the identical sale units the retailer groups together. A manufacturer twin-pack sold on its own has two bottles and no retailer grouping. When a shop groups two such twin-packs, four bottles arrive and the retailer count is two. This local exercise checks that counting convention. It cannot determine which country or channel requires a field, validate a feed or check approval.
+
+Run `python3 scripts/multipack.py INPUT.csv` from the Skill directory for JSON. Use `python3 scripts/multipack.py --report INPUT.csv` for a CSV with one line per field. Redirect to a fresh filename if needed. Use the worksheet, not the report, for a second run.
+
+### Input
+
+Use the exact header and column order in the template. Supply 1 to 5,000 unique SKUs, one snapshot per file. UTF-8 with or without a BOM is accepted. Leave unknown cells blank. Work in integer millilitres, converting 1 L to 1000 before entry.
+
+| Column | Meaning |
+| --- | --- |
+| `sku` | Unique, case-sensitive offer ID |
+| `source` | Reference for a packing sheet you have checked. Blank means no evidence |
+| `kind` | `uniform` for identical sale units with the same bottles, `mixed` for an assortment, blank if unknown |
+| `packs` | Number of identical manufacturer sale units combined by the retailer. Use 1 for one unmodified sale unit |
+| `bottles_per_pack` | Bottles in one manufacturer sale unit. A single bottle counts as 1 |
+| `ml_per_bottle` | Millilitres in each bottle |
+| `source_total_ml` | Optional independent total for the whole offer on the packing sheet |
+| `listed_bottles` | Bottle count stated in the draft |
+| `listed_each_ml` | Millilitres per bottle in the draft |
+| `listed_total_ml` | Total millilitres stated in the draft |
+| `multipack` | Draft retailer grouping count. Use `omit` to record a deliberately absent attribute. A blank is still unknown |
+
+IDs begin with an ASCII letter or digit and may include ASCII letters, digits, periods, underscores and hyphens, up to 64 characters. Avoid personal details. Use positive integers without signs, decimals, leading zeros or separators. Each of the three source factors has up to five digits. Other numeric fields have up to fifteen. Keep IDs as text when working in a spreadsheet.
+
+### Decisions
+
+- `compared` uses `packs × bottles_per_pack` for bottle count. Multiply that count by `ml_per_bottle` for the total. The expected `multipack` is `omit` for one manufacturer sale unit, otherwise `packs`. The literal `omit` belongs to this worksheet only. Do not upload it as a feed value.
+- `missing_evidence`, `mixed_products` and `source_total_conflict` hold all four checks for that row. No target is suggested. A missing draft value holds just that field when the source is sound.
+- A contradiction gives `reject`. A missing value gives `review`. A match gives `ready` for that field only. The most severe result wins at row and file level, with `reject` ahead of `review`.
+- Exit 0 means all supplied fields passed. Exit 1 means inspect the complete report, including review rows. Exit 2 means invalid input, with no report. A source ID is a reference supplied by the reviewer. The script cannot authenticate it or read an unstructured title.
+
+### 中文
+
+每行记录一个销售规格。`packs` 是店家组合的厂家销售单元数量，`bottles_per_pack` 是每个单元的瓶数，`ml_per_bottle` 是每瓶毫升数。销售总量为三者相乘。厂家双瓶装单独出售时，`packs` 为 1，表中把明确省略的组合属性写成 `omit`。商家把两盒双瓶装放在一起出售时，共 4 瓶，组合数为 2。`omit` 仅供本地表格表示省略，不能作为商品数据字段上传。
+
+同一文件只放同一时间和市场下的有效规格。资料缺失、组合混杂、资料总毫升数矛盾时整行暂缓。资料齐全但文案缺一项时，单独暂缓该项。请在表格软件中按文本导入编号。报告包含商品及资料编号，分享前请检查隐私。

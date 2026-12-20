@@ -1,8 +1,8 @@
 ---
 name: claim-match
-description: Check product claims against exact SKU facts, dated offers, accessory counts across pack sizes and human image annotations before publishing.
+description: Check product claims against exact SKU facts, dated offers, accessory counts, bottle sizes, retailer multipacks and human image annotations before publishing.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Claim Match
@@ -65,3 +65,16 @@ The first two claims are `ready`. The palette claim is `reject` for the shared t
 Read every result, including `review` rows inside a rejected claim. Resolve inconsistent totals before using the list. Never convert a visible prop into a box item or infer individual wrapping from a pack count. Once the numbers work, reread the title and caption in plain language.
 
 **中文**　每件几个、每包几个要分开核对。逐款填写清单，不能用合照补齐缺项。总件数互相矛盾时先核实清单。数量符合也不能证明独立包装。
+
+## Who put the bottles together?
+
+If a reviewer has a worksheet of identical bottled products, ask for one offer per SKU. Confirm the date, market and pack configuration against the source before using it. Use [the CSV template](examples/multipack.csv) and [field definitions](format.md#bottle-worksheet). Keep a blank for unknown evidence. Enter `omit` only if you have verified that the draft leaves out the multipack field.
+
+```sh
+python3 scripts/multipack.py examples/multipack.csv
+python3 scripts/multipack.py --report examples/multipack.csv
+```
+
+Read each field. Show SKU, evidence ID, listed value and expected value. Preserve supported fields. Flag a mismatch for correction and ask for missing evidence on review rows. Never invent the retailer grouping from a total volume. The demo exits 1 intentionally. Review the wording and applicable channel requirements before publication.
+
+**中文**　同样是一升，可能是一瓶、厂家两瓶装或店家组合的两瓶。先核实同一款、同一市场、同一时间下的包装资料。按资料编号逐项列出原值、核对值和结果，不从总量倒推商家组合数。只在已确认文案省略该字段时写 `omit`。空白表示未知。仅作字段复核，不直接发布。
