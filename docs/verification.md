@@ -42,3 +42,9 @@ The simulator advances every slot on each event, even when a different slot gene
 ## Same litre, different packaging
 
 The [six-row worksheet](../skills/claim-match/examples/multipack.csv) separates bottle count, individual volume, total volume and the retailer's grouping. Run [the tests](../tests/test_multipack.py) with `python3 -m unittest discover -s tests -p 'test_multipack.py'`. The workbook expects two matching rows, three with a contradiction and one held for missing evidence. A changed field can fail even when the total still matches. The cases are synthetic. These checks do not measure adoption or validate a real store.
+
+## Packaging review
+
+[Run the 32 cases](../eval/packaging/README.md) separately from the 15 original examples. The [tests](../tests/test_packaging_eval.py) check the fixed answer key against the Claim Match worksheet, enforce complete submissions and replay the two recorded responses. Two of the sixteen pairs keep all four labels unchanged. Scoring the supplied facts separately exposes details lost on rows that still receive the correct verdict.
+
+The original command-line checks above operate on structured data. This separate exercise includes one direct-label run and one extraction run on fictional English text. No live shop, real orders or automatic Skill activation were tested.

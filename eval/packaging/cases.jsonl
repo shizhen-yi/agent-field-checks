@@ -1,0 +1,32 @@
+{"id": "Q894", "evidence": "One factory box of nine 200 mL bottles is sold unchanged. The warehouse dispatches it in one parcel.", "draft": {"bottles": 9, "each_ml": 200, "total_ml": 1800, "multipack": 9}}
+{"id": "Q568", "evidence": "The retailer offers six identical 180 mL bottles. The number of intact manufacturer units is illegible.", "draft": {"bottles": 6, "each_ml": 180, "total_ml": 1080, "multipack": 6}}
+{"id": "Q902", "evidence": "The four 330 mL bottles come from the bottler as individual sale items. The store shrink-wraps them together.", "draft": {"bottles": 4, "each_ml": 330, "total_ml": 1320, "multipack": "omit"}}
+{"id": "Q795", "evidence": "The store groups two factory pairs, each bottle 275 mL. Both packs carry the same flavour and item code.", "draft": {"bottles": 4, "each_ml": 275, "total_ml": 1100, "multipack": 2}}
+{"id": "Q572", "evidence": "The retailer offers six identical 180 mL bottles in three intact manufacturer pairs.", "draft": {"bottles": 6, "each_ml": 180, "total_ml": 1080, "multipack": 6}}
+{"id": "Q599", "evidence": "Nine identical 200 mL singles are sold as one shop deal. The warehouse dispatches them in one parcel.", "draft": {"bottles": 9, "each_ml": 200, "total_ml": 1800, "multipack": 9}}
+{"id": "Q265", "evidence": "The store tapes three factory cartons together. Each sealed carton contains four 80 mL bottles.", "draft": {"bottles": 12, "each_ml": 80, "total_ml": 960, "multipack": 4}}
+{"id": "Q320", "evidence": "The store groups two factory pairs, each bottle 275 mL. One pair is mint and the other is lime.", "draft": {"bottles": 4, "each_ml": 275, "total_ml": 1100, "multipack": 2}}
+{"id": "Q397", "evidence": "A store combines two identical singles at 500 mL each.", "draft": {"bottles": 2, "each_ml": 500, "total_ml": null, "multipack": 2}}
+{"id": "Q817", "evidence": "The sale covers ten identical 40 mL bottles. The document does not say how the factory grouped them.", "draft": {"bottles": 10, "each_ml": 40, "total_ml": 400, "multipack": "omit"}}
+{"id": "Q553", "evidence": "The current order includes four factory pairs of 95 mL bottles. Ignore the old sheet for two pairs.", "draft": {"bottles": 8, "each_ml": 95, "total_ml": 760, "multipack": 4}}
+{"id": "Q429", "evidence": "A price label now covers five identical 150 mL singles sold together by the shop. Last week it covered four.", "draft": {"bottles": 5, "each_ml": 150, "total_ml": 750, "multipack": 5}}
+{"id": "Q759", "evidence": "Two packs form this shop offer. Each factory pack has two identical 200 mL bottles. The source declares 800 mL in total.", "draft": {"bottles": 4, "each_ml": null, "total_ml": 800, "multipack": 2}}
+{"id": "Q686", "evidence": "The merchandising desk groups two identical factory triples of 90 mL bottles. A separate source total says 540 mL.", "draft": {"bottles": 6, "each_ml": 90, "total_ml": 540, "multipack": 2}}
+{"id": "Q539", "evidence": "Three identical two-bottle factory units form the store offer. Bottles hold 120 mL each. The shipping box weighs 120 g.", "draft": {"bottles": 3, "each_ml": 240, "total_ml": 720, "multipack": 3}}
+{"id": "Q677", "evidence": "The store tapes two factory cartons together. Each sealed carton contains six 80 mL bottles.", "draft": {"bottles": 12, "each_ml": 80, "total_ml": 960, "multipack": 4}}
+{"id": "Q588", "evidence": "The shop combines two sealed factory triples. Each bottle holds 125 mL.", "draft": {"bottles": 6, "each_ml": 125, "total_ml": 750, "multipack": 3}}
+{"id": "Q138", "evidence": "A cashier groups two identical single bottles of 300 mL.", "draft": {"bottles": 2, "each_ml": 300, "total_ml": 600, "multipack": null}}
+{"id": "Q869", "evidence": "A shelf tray fits twelve. The offer is four manufacturer packs of two 60 mL bottles apiece.", "draft": {"bottles": 8, "each_ml": 60, "total_ml": 480, "multipack": 2}}
+{"id": "Q634", "evidence": "The merchandising desk groups two identical factory triples of 90 mL bottles. A separate source total says 450 mL.", "draft": {"bottles": 6, "each_ml": 90, "total_ml": 540, "multipack": 2}}
+{"id": "Q918", "evidence": "The sale covers ten identical 40 mL bottles in one factory sleeve sold intact.", "draft": {"bottles": 10, "each_ml": 40, "total_ml": 400, "multipack": "omit"}}
+{"id": "Q207", "evidence": "A single factory unit contains two half-size bottles of 375 mL each. No retailer grouping.", "draft": {"bottles": 2, "each_ml": 375, "total_ml": 750, "multipack": "omit"}}
+{"id": "Q577", "evidence": "This four-bottle carton leaves the bottler sealed and is sold intact. Each bottle contains 330 mL.", "draft": {"bottles": 4, "each_ml": 330, "total_ml": 1320, "multipack": "omit"}}
+{"id": "Q515", "evidence": "The current order includes four factory pairs. Bottle size is not provided. The discontinued product used 95 mL bottles.", "draft": {"bottles": 8, "each_ml": 95, "total_ml": 760, "multipack": 4}}
+{"id": "Q813", "evidence": "A shelf tray fits twelve. The offer is two manufacturer packs of four 60 mL bottles apiece.", "draft": {"bottles": 8, "each_ml": 60, "total_ml": 480, "multipack": 2}}
+{"id": "Q858", "evidence": "Two packs form this shop offer. Each factory pack has two identical 200 mL bottles. The source declares 900 mL in total.", "draft": {"bottles": 4, "each_ml": null, "total_ml": 800, "multipack": 2}}
+{"id": "Q311", "evidence": "An unchanged factory twin contains two 300 mL bottles.", "draft": {"bottles": 2, "each_ml": 300, "total_ml": 600, "multipack": null}}
+{"id": "Q477", "evidence": "The shop combines three sealed factory pairs. Both bottles in each pair hold 125 mL.", "draft": {"bottles": 6, "each_ml": 125, "total_ml": 750, "multipack": 3}}
+{"id": "Q987", "evidence": "A price label now covers four identical 150 mL singles sold together by the shop. Last week it covered five.", "draft": {"bottles": 5, "each_ml": 150, "total_ml": 750, "multipack": 5}}
+{"id": "Q247", "evidence": "A single factory unit contains one 750 mL bottle. No retailer grouping.", "draft": {"bottles": 2, "each_ml": 375, "total_ml": 750, "multipack": "omit"}}
+{"id": "Q680", "evidence": "A store combines two identical singles at 550 mL each.", "draft": {"bottles": 2, "each_ml": 500, "total_ml": null, "multipack": 2}}
+{"id": "Q362", "evidence": "Three identical 240 mL single-bottle units form the store offer. A separate shipping box weighs 120 g.", "draft": {"bottles": 3, "each_ml": 240, "total_ml": 720, "multipack": 3}}

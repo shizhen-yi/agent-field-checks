@@ -1,0 +1,3 @@
+Use rules.txt and cases.jsonl. Extract the manufacturer's packaging and the shop's grouping from the evidence alone. Do not copy values from the draft. Return only CSV. Give one row for each id and exactly this header:
+id,kind,units,bottles_per_unit,each_ml,source_total_ml
+kind is uniform or mixed. units counts manufacturer sale units in the offer. Enter positive integers for known quantities and leave unknown values empty. If the manufacturer's grouping is unspecified, leave units and bottles_per_unit empty even when the total bottle count is stated. source_total_ml must be empty unless the evidence explicitly states that total. Preserve each identifier exactly. No prose or code fences.

@@ -4,6 +4,8 @@
 
 五个可以单独使用的 Agent Skill。每个都带一个离线 Python 检查器、三份虚构样例和可核对的结果。只需 Python 3.9 及以上版本的标准库。
 
+**[16 对题全答对，怎么还漏了 180 毫升？](https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html?lang=zh)** AI 提取时漏掉两个单瓶容量，最终 128 个字段判断仍与参考相符。切换两次原始结果，或[用自己的模型复测](eval/packaging/README.md#中文复核)。
+
 下载仓库后，在根目录运行这条命令，对照五种场景下的 15 个结论。
 
 ```sh

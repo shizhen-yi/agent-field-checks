@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The missing 180 mL · Claim Match</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Try two ways to check product listings. Inspect the evidence behind each verdict or score your own model's CSV locally.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html">
+<meta property="og:title" content="All 16 pairs right. Where did 180 mL go?">
+<meta property="og:description" content="A small experiment in scoring AI product reviews. Recheck the inputs, then try your own predictions.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/packing-test.png">
+<meta property="og:image:alt" content="Field labels and extracted quantities are scored separately on a 32-case worksheet.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="A packaging review with two missing bottle sizes.">
+<style>
+:root{--paper:#f8f4e9;--ink:#1b2540;--blue:#2545ad;--pink:#fbdccc;--red:#912914;--line:#bfbeb8;--muted:#4b556c}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1100px;padding:20px 32px 56px;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,nav,.line,.bar,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.bar{justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1.1 Georgia,serif}
+.tag,.num,th,.code,.kicker{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.02em}
+h1,h2,p{margin:0}
+h1{font:700 clamp(34px,4.3vw,56px)/1.06 Georgia,serif;letter-spacing:-.035em;margin-top:25px;text-wrap:balance}
+h2{font:700 30px/1.2 Georgia,serif;letter-spacing:-.015em}
+#lead{font-size:17px;color:var(--muted);max-width:820px;margin:11px 0 20px}
+button,select,textarea{font:inherit;color:inherit;border:1.5px solid var(--ink);border-radius:5px;background:#fffef8}
+button,select,summary{cursor:pointer;padding:9px 14px;font-weight:650;min-height:44px}
+button:disabled{opacity:.6;cursor:default}button:not(:disabled):hover,select:hover{box-shadow:0 2px 0 var(--ink)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #da550f;outline-offset:3px}
+button[aria-pressed=true],button.main{background:var(--ink);color:white}
+a{color:var(--blue);font-weight:600;text-underline-offset:.23em}
+nav{gap:7px}
+.bar>a{display:inline-block;margin:0 4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0;background:var(--blue);color:white;border-radius:7px;overflow:hidden}
+.stats div{padding:14px 20px;border-left:1px dashed #97a9f6}
+.stats div:first-child{border:0}
+.stats b{font-size:30px;display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;font-weight:560}
+.panel{border:1.5px solid var(--ink);background:#fffefa;border-radius:7px;overflow:hidden;box-shadow:0 3px var(--ink)}
+.line{padding:12px 18px;border-bottom:1px dashed var(--line)}
+.line select{min-width:145px;max-width:100%}
+#source{color:var(--blue);font-weight:700;font-size:14px}
+#source[data-custom=yes]{color:var(--red)}
+.columns{display:grid;grid-template-columns:44% 56%}
+.left,.right{min-width:0;padding:21px}
+.left{border-right:1px dashed var(--line)}
+.kicker{color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+#note{font:600 22px/1.32 Georgia,serif;margin:11px 0 18px}
+#draft{font-size:15px;margin:6px 0 18px}
+#why{font-size:15px;padding:10px 12px;background:#ebeefb;border-left:4px solid var(--blue)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;text-align:left;overflow-wrap:anywhere}
+td,th{padding:8px 6px;border-bottom:1px solid #ddd8ca;vertical-align:top;font-variant-numeric:tabular-nums}
+th{color:var(--muted)}
+th:first-child{width:43%}
+td+td{font-weight:600}
+tr[data-issue=yes]{background:var(--pink);color:var(--red)}
+tr[data-issue=yes] td:last-child::before{content:'≠ ';font-weight:800}
+details{margin-top:16px}
+details table{font-size:14px}
+summary{padding:8px 0;color:var(--blue)}
+#pilot{margin:17px 0 26px;font-size:14px;color:var(--muted)}
+.actions{margin-top:16px}
+#try{border-top:2px solid var(--ink);padding-top:22px}
+#steps{max-width:800px;margin:10px 0;color:var(--muted)}
+textarea{display:block;resize:vertical;width:100%;min-height:134px;padding:12px;margin:10px 0;font:14px/1.45 ui-monospace,monospace}
+#message{color:var(--red);font-weight:650;margin-top:10px}
+#message[data-good=yes]{color:var(--blue)}
+#privacy{font-size:14px;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:24px;gap:16px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+body{padding:14px 14px 38px;font-size:15px}
+.columns{display:block}
+.left{border-right:0;border-bottom:1px dashed var(--line)}
+.left,.right{padding:14px}
+.line{padding:12px;gap:9px}
+#note{font-size:20px}
+.stats{grid-template-columns:1fr 1fr}
+.stats div{padding:10px 13px}
+.stats div:nth-child(3){border-left:none}
+.stats div:nth-child(n+3){border-top:1px dashed #97a9f6}
+.stats b{font-size:25px}
+.stats span{font-size:13px}
+button,select{padding:8px 10px}
+nav{width:100%}
+nav button{flex:1}
+#lang{min-height:40px}
+.tag{display:none}
+h1{margin-top:20px}
+th,td{padding:8px 4px}
+th:first-child{width:40%}
+table{font-size:14px}
+#lead{font-size:16px;margin:10px 0 16px}
+.bar{gap:8px}
+#source{flex-basis:100%}
+#pick{min-width:108px}
+.line button{font-size:14px}
+textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><span class="brand"><svg width="34" height="33" viewBox="0 0 34 33" aria-hidden="true"><path fill="#2545ad" d="M0 0h24v29H0z"/><path fill="white" d="M4 5h8v3H4zm0 6h15v3H4zm0 6h8v3H4z"/><circle cx="22" cy="21" r="8" fill="#f8f4e9" stroke="#1b2540" stroke-width="3"/><path d="m28 27 5 5" stroke="#1b2540" stroke-width="4"/></svg>Claim Match <span class="tag"> / PACKAGING</span></span><button id="lang"></button></header>
+<main>
+<h1 id="title">All 16 pairs right. Where did 180 mL go?</h1>
+<p id="lead"></p>
+<div class="bar" id="results"><nav><button id="extracted"></button><button id="direct"></button></nav><a href="#try" id="start"></a></div>
+<section class="stats" aria-live="polite"><div><b id="pairs"></b><span id="pairsText"></span></div><div><b id="fields"></b><span id="fieldsText"></span></div><div><b id="approvals"></b><span id="riskText"></span></div><div><b id="sources"></b><span id="sourceText"></span></div></section>
+<section class="panel">
+<div class="line"><select id="pick"></select><button id="partner"></button><span id="source"></span></div>
+<div class="columns"><div class="left"><span class="kicker" id="noteTitle"></span><p id="note" lang="en"></p><span class="kicker" id="draftTitle"></span><p id="draft"></p><p id="why"></p></div>
+<div class="right"><table><thead><tr><th id="field"></th><th id="expected"></th><th id="got"></th></tr></thead><tbody id="cells"></tbody></table>
+<details id="extra"><summary id="labels"></summary><table><thead><tr><th id="lf"></th><th id="le"></th><th id="lg"></th></tr></thead><tbody id="labelCells"></tbody></table></details>
+</div></div>
+</section>
+<p id="pilot"></p>
+<section id="try">
+<h2 id="tryTitle"></h2><p id="steps"></p>
+<div class="actions"><select id="method"><option id="pathA" value="direct"></option><option id="pathB" value="extracted"></option></select><button id="task"></button></div>
+<textarea id="csv" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+<div class="actions"><button class="main" id="score"></button><button id="save"></button><button id="reset"></button></div>
+<p id="message" role="status"></p><p id="privacy"></p>
+</section>
+</main>
+<footer><a id="kit" href="packing-test.zip"></a><a id="repo" href="https://github.com/shizhen-yi/agent-field-checks/tree/main/eval/packaging"></a><a id="practice" href="https://shizhen-yi.github.io/shizhen-yi/field-checks/litre.html"></a><a id="feedback"></a></footer>
+<script>
+__GRADER__
+const test = __DATA__;
+__PANEL__
+</script>
+</body>
+</html>

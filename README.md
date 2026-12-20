@@ -4,6 +4,8 @@
 
 Five independent Agent Skills for checking the evidence behind a decision. Each includes a local Python checker, three fictional cases and the expected results. Python 3.9+ and the standard library are enough.
 
+**[All 16 pairs right. Where did 180 mL go?](https://shizhen-yi.github.io/shizhen-yi/field-checks/packing-test.html)** A model lost two bottle sizes. Its final checks still matched all 128 field labels. Compare the two recorded runs, then [try the same task with your own model](eval/packaging/README.md).
+
 From the repository root, run all 15 cases and compare the decisions side by side.
 
 ```sh

@@ -1,0 +1,3 @@
+Apply rules.txt to every line of cases.jsonl. Return only CSV. Give one row for each id and exactly this header:
+id,bottles,each_ml,total_ml,multipack
+For each of the four fields write one lowercase label from ready, review, reject. Preserve each identifier exactly. No prose or code fences.
