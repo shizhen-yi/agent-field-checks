@@ -10,6 +10,8 @@ From the repository root, run all 15 cases and compare the decisions side by sid
 python3 tools/compare.py
 ```
 
+[Can one more reply change a pilot decision?](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html) Try the 30-second example in your browser.
+
 ## Try one Skill in Codex
 
 In a fresh project, use a POSIX shell with Node.js, Git and Python 3.9+. The first command downloads Idea Gate and creates `skills-lock.json`. Review the files before running the check. An existing Skill with the same name may be overwritten.
@@ -27,7 +29,7 @@ Look for `stop` in the `decision` field. Change `demo.json` to `ready.json` to s
 
 **All listed files match. Why can’t the restored project export?** Two recorded files match byte for byte. The exporter also needs a cover that was never listed. Compare the missing asset with a complete workspace and a conflicting version history. The checker reads files and declarations without executing the recovered project.
 
-From the repository root, run `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` to find the missing dependency. On malformed inputs, the [diagnostic](skills/restore-drill/format.md#find-the-first-broken-field) points to a field such as `manifest.files[0].size`.
+From the repository root, run `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` to find the missing dependency. On malformed inputs, the [diagnostic](skills/restore-drill/format.md#find-the-first-broken-field) points to a field such as `manifest.files[0].size`. The three `*inventory.json` files are supporting manifests. Pass `demo.json`, `ready.json` or `other.json` to the checker.
 
 **[Claim Match](skills/claim-match/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=claim-match) · [Input](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
@@ -89,7 +91,13 @@ I tested both commands on macOS arm64 with GitHub CLI 2.108.0. Use the explicit 
 
 **[Idea Gate](skills/idea-gate/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=idea-gate) · [Input](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 
-**Everyone liked the idea. Who came back to use it?** Set the sample floor, usage target, cost ceiling and uncertainty limit before the trial. A later observation can replace an earlier one. Inspect the denominator before deciding whether a small pilot is justified.
+**Four people liked it. Can one reply change the decision?** Two tried the tool, one did not and one has yet to reply. [Try both endings](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html) with the same 60% target.
+
+```sh
+python3 skills/idea-gate/scripts/check.py --explain skills/idea-gate/examples/reply-pending.json
+```
+
+Look at `explanation.if_all_reply`. Current use is 2/3. If the last person did not use it, that becomes 2/4 and the decision changes from `pilot` to `stop`. Change the filename to `reply-yes.json` or `reply-no.json` to check each result.
 
 **[Signal Panel](skills/signal-panel/SKILL.md)** · [Try it](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=en&case=signal-panel) · [Input](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
 

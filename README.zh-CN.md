@@ -10,6 +10,8 @@
 python3 tools/compare.py
 ```
 
+[最后一条回复能改变试点决定吗？](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html?lang=zh) 打开浏览器就能试。
+
 ## 在 Codex 项目里试一个 Skill
 
 准备好 Node.js、Git 和 Python 3.9+，在空项目中使用兼容 POSIX 的终端。第一条命令会联网下载创意去留并创建 `skills-lock.json`，同名 Skill 可能被覆盖。检查文件后再运行第二条。
@@ -27,7 +29,7 @@ python3 .agents/skills/idea-gate/scripts/check.py .agents/skills/idea-gate/examp
 
 **清单里的文件全对，恢复后为什么还是导不出？** 两份文件字节一致，导出依赖的封面却没进清单。换到完整工作区，再对比存在版本冲突的工作区。工具只核对文件和声明的依赖，不执行恢复出来的项目。
 
-在仓库根目录运行 `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` 查找缺失的依赖。遇到格式问题，[详细提示](skills/restore-drill/format.md#定位第一处错误)能定位到 `manifest.files[0].size` 这样的具体字段。
+在仓库根目录运行 `python3 skills/restore-drill/scripts/check.py --explain skills/restore-drill/examples/demo.json` 查找缺失的依赖。遇到格式问题，[详细提示](skills/restore-drill/format.md#定位第一处错误)能定位到 `manifest.files[0].size` 这样的具体字段。 三个 `*inventory.json` 文件是辅助清单。请将 `demo.json`、`ready.json` 或 `other.json` 作为检查器的输入。
 
 **[商品卖点核对](skills/claim-match/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=claim-match) · [输入格式](skills/claim-match/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/claim-match.zip)
 
@@ -89,7 +91,13 @@ gh skill install sickn33/agentic-awesome-skills skills/sku-claim-review --pin v2
 
 **[创意去留](skills/idea-gate/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=idea-gate) · [输入格式](skills/idea-gate/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/idea-gate.zip)
 
-**人人都说喜欢，后来有几个人真的用了？** 试验前先写下样本下限、使用率、费用上限和可容忍的未决比例。同一个人的新记录可以替换旧记录。先核对分母，再判断要不要继续小范围试点。
+**四个人都说喜欢，最后一条回复能改变决定吗？** 两人用过，一人没用，还有一人没回。试点要求使用率至少达到 60%。[试试两种回答](https://shizhen-yi.github.io/shizhen-yi/field-checks/reply.html?lang=zh)。
+
+```sh
+python3 skills/idea-gate/scripts/check.py --explain skills/idea-gate/examples/reply-pending.json
+```
+
+查看 `explanation.if_all_reply`。当前分母是结果明确的三人，使用率为 2/3。若最后一人确认没用，使用率就降为 2/4，小范围试点变成停止。换成 `reply-yes.json` 或 `reply-no.json` 即可核对。
 
 **[端侧状态回放](skills/signal-panel/SKILL.md)** · [切换案例](https://shizhen-yi.github.io/shizhen-yi/field-checks/?lang=zh&case=signal-panel) · [输入格式](skills/signal-panel/format.md) · [ZIP](https://github.com/shizhen-yi/agent-field-checks/raw/refs/heads/main/packages/signal-panel.zip)
 

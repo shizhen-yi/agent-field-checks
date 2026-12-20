@@ -1,0 +1,71 @@
+{
+  "idea": "Shift summary",
+  "gate": {
+    "min_samples": 3,
+    "min_success_rate": 0.6,
+    "max_cost": 14,
+    "max_unclear": 0.25
+  },
+  "observations": [
+    {
+      "id": 1,
+      "person": "A",
+      "interest": "high",
+      "behavior": "unclear",
+      "cost": 2,
+      "evidence": [
+        "Liked the idea. No record of a trial."
+      ]
+    },
+    {
+      "id": 2,
+      "person": "B",
+      "interest": "high",
+      "behavior": "used",
+      "cost": 3,
+      "evidence": [
+        "Used the summary to plan a shift."
+      ]
+    },
+    {
+      "id": 3,
+      "person": "C",
+      "interest": "high",
+      "behavior": "not_used",
+      "cost": 4,
+      "evidence": [
+        "Confirmed they did not try it."
+      ]
+    },
+    {
+      "id": 4,
+      "person": "D",
+      "interest": "high",
+      "behavior": "unclear",
+      "cost": 3,
+      "evidence": [
+        "Asked for the link. No reply yet."
+      ]
+    },
+    {
+      "id": 5,
+      "person": "A",
+      "interest": "high",
+      "behavior": "used",
+      "cost": 4,
+      "evidence": [
+        "Returned and used the summary for a handoff."
+      ]
+    },
+    {
+      "id": 6,
+      "person": "D",
+      "interest": "high",
+      "behavior": "not_used",
+      "cost": 3,
+      "evidence": [
+        "Confirmed they did not try it."
+      ]
+    }
+  ]
+}

@@ -30,3 +30,7 @@ The simulator advances every slot on each event, even when a different slot gene
 - 商品核对区分画面可见与随盒附送。换镜核对只按采用的版本生成署名清单，授权需由人确认。
 - 创意试验先保存判断门槛，再按人核对行为。未决不计入使用率分母，未决比例过高会暂缓。网页滑块只演示调整费用上限的后果，原始试验结果固定。
 - 端侧回放中，按压原本到第 2000 毫秒才过期。心跳在第 1000 毫秒先超时。第 1100 毫秒重连、第 1300 毫秒重绘，都不能让第 1400 毫秒的旧确认生效。每个事件附有六个槽位的状态。这里没有接入开发板，不对触摸、通信或屏幕实际刷新作实机结论。
+
+## One more reply
+
+[Idea Gate tests](../tests/test_idea_explanation.py) check that the cost, sample and uncertainty gates still apply to both hypothetical endings. The four-person exercise starts at 2/3. A late reply can change the result to 3/4 or 2/4. The examples are alternatives. No observed data are updated. A separate boundary check retains a one-billionth overrun when the total crosses one trillion. The original 15 example outputs are unchanged.
